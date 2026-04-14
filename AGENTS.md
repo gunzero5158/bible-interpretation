@@ -1,56 +1,90 @@
-# 项目上下文
+# 圣经解读网站 (Bible Interpretation Website)
 
-### 版本技术栈
+## 项目概述
+
+为基督徒打造的圣经学习平台，提供每日经文推荐、经文解读和经文解惑服务。
+
+## 技术栈
 
 - **Framework**: Next.js 16 (App Router)
 - **Core**: React 19
 - **Language**: TypeScript 5
-- **UI 组件**: shadcn/ui (基于 Radix UI)
+- **UI Components**: shadcn/ui (基于 Radix UI)
 - **Styling**: Tailwind CSS 4
+- **AI Integration**: coze-coding-dev-sdk (LLM 流式输出)
+
+## 主要功能
+
+### 1. 每日经文推荐
+- 每天自动刷新一条精选经文
+- AI 深度解读
+- 流式输出展示
+
+### 2. 经文解读
+- 用户输入圣经经文
+- AI 提供深度解读
+- 支持复制和分享
+
+### 3. 经文解惑
+- 用户描述困惑或问题
+- AI 从圣经中寻找答案
+- 温暖、安慰的回应风格
+
+## 国际化支持
+
+支持 5 种语言自动切换：
+- 简体中文 (zh-CN)
+- 繁体中文 (zh-TW)
+- 英语 (en)
+- 日语 (ja)
+- 韩语 (ko)
 
 ## 目录结构
 
 ```
-├── public/                 # 静态资源
-├── scripts/                # 构建与启动脚本
-│   ├── build.sh            # 构建脚本
-│   ├── dev.sh              # 开发环境启动脚本
-│   ├── prepare.sh          # 预处理脚本
-│   └── start.sh            # 生产环境启动脚本
-├── src/
-│   ├── app/                # 页面路由与布局
-│   ├── components/ui/      # Shadcn UI 组件库
-│   ├── hooks/              # 自定义 Hooks
-│   ├── lib/                # 工具库
-│   │   └── utils.ts        # 通用工具函数 (cn)
-│   └── server.ts           # 自定义服务端入口
-├── next.config.ts          # Next.js 配置
-├── package.json            # 项目依赖管理
-└── tsconfig.json           # TypeScript 配置
+src/
+├── app/
+│   ├── api/
+│   │   ├── daily-verse/     # 每日经文 API
+│   │   ├── interpret/        # 经文解读 API
+│   │   └── counsel/          # 经文解惑 API
+│   ├── counsel/              # 经文解惑页面
+│   ├── interpret/            # 经文解读页面
+│   ├── globals.css           # 全局样式
+│   ├── layout.tsx            # 根布局
+│   └── page.tsx              # 首页
+├── components/
+│   ├── Footer.tsx            # 页脚组件
+│   ├── Navigation.tsx        # 导航组件
+│   ├── DailyVerseCard.tsx    # 每日经文卡片
+│   └── ui/                   # shadcn/ui 组件库
+├── hooks/
+│   ├── useI18n.tsx           # 国际化 hook
+│   └── I18nProvider.tsx      # 国际化 Provider
+└── lib/
+    ├── i18n.tsx              # 翻译文本
+    └── utils.ts              # 工具函数
 ```
 
-- 项目文件（如 app 目录、pages 目录、components 等）默认初始化到 `src/` 目录下。
+## 开发命令
 
-## 包管理规范
+```bash
+pnpm install     # 安装依赖
+pnpm dev         # 开发环境 (端口 5000)
+pnpm build       # 构建生产版本
+pnpm start       # 启动生产服务
+```
 
-**仅允许使用 pnpm** 作为包管理器，**严禁使用 npm 或 yarn**。
-**常用命令**：
-- 安装依赖：`pnpm add <package>`
-- 安装开发依赖：`pnpm add -D <package>`
-- 安装所有依赖：`pnpm install`
-- 移除依赖：`pnpm remove <package>`
+## 环境变量
 
-## 开发规范
+项目使用以下环境变量（已内置于沙箱）：
+- `COZE_PROJECT_ENV`: 开发/生产环境
+- `DEPLOY_RUN_PORT`: 服务端口 (5000)
+- `COZE_PROJECT_DOMAIN_DEFAULT`: 公网域名
 
-### Hydration 问题防范
+## 设计风格
 
-1. 严禁在 JSX 渲染逻辑中直接使用 typeof window、Date.now()、Math.random() 等动态数据。**必须使用 'use client' 并配合 useEffect + useState 确保动态内容仅在客户端挂载后渲染**；同时严禁非法 HTML 嵌套（如 <p> 嵌套 <div>）。
-2. **禁止使用 head 标签**，优先使用 metadata，详见文档：https://nextjs.org/docs/app/api-reference/functions/generate-metadata
-   1. 三方 CSS、字体等资源可在 `globals.css` 中顶部通过 `@import` 引入或使用 next/font
-   2. preload, preconnect, dns-prefetch 通过 ReactDOM 的 preload、preconnect、dns-prefetch 方法引入
-   3. json-ld 可阅读 https://nextjs.org/docs/app/guides/json-ld
-
-## UI 设计与组件规范 (UI & Styling Standards)
-
-- 模板默认预装核心组件库 `shadcn/ui`，位于`src/components/ui/`目录下
-- Next.js 项目**必须默认**采用 shadcn/ui 组件、风格和规范，**除非用户指定用其他的组件和规范。**
+采用温暖的琥珀色调，符合基督教传统美学：
+- 主色调: Amber/Gold (象征神圣与光明)
+- 衬线字体用于经文展示
+- 简洁、庄重、充满盼望的视觉风格
