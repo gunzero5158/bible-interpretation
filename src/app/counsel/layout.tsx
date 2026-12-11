@@ -13,6 +13,7 @@ export const metadata: Metadata = {
     description:
       '在圣经里寻找心灵安慰与平安，或准备自然温柔的信仰分享与查经思路。',
     url: `${SITE_URL}/counsel`,
+    images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: SITE_NAME }],
   },
 };
 

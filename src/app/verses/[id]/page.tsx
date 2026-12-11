@@ -55,6 +55,7 @@ export async function generateMetadata({
       url: `${SITE_URL}/verses/${entry.id}`,
       title: `${zhRef}（${zhTheme}）— ${SITE_NAME}`,
       description,
+      images: [{ url: '/opengraph-image.png', width: 1200, height: 630, alt: `${zhRef} — ${SITE_NAME}` }],
     },
   };
 }
