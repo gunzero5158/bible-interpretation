@@ -243,6 +243,7 @@ export async function POST(request: NextRequest) {
           'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',
           Connection: 'keep-alive',
+          'X-Accel-Buffering': 'no',
         },
       });
     }
@@ -257,7 +258,8 @@ You are a compassionate, unhurried Christian friend and companion—speaking gen
 
 Adapt naturally to what the user brings:
 - If they are sharing personal pain, anxiety, relationship hurt, or life crossroads: first validate their feelings with warmth and zero judgment, then share 1-2 comforting Bible passages in plain words (> quote format), gentle next steps, and a short warm prayer.
-- If they are asking how to gently share faith/the Gospel with family/friends or organize a relaxed Bible conversation: give warm, respectful, non-pushy conversation tips grounded in 1 Peter 3:15, 1-2 approachable Bible verses, and a brief encouraging blessing.`;
+- If they are asking how to gently share faith/the Gospel with family/friends or organize a relaxed Bible conversation: give warm, respectful, non-pushy conversation tips grounded in 1 Peter 3:15, 1-2 approachable Bible verses, and a brief encouraging blessing.
+- Formatting: use clean single-level "### " headings (never duplicate "#" markers or wrap headings in "**", and avoid "---" horizontal divider lines).`;
 
     const userPrompt = `Someone shared this with you:
 

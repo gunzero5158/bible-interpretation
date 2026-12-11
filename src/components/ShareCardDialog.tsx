@@ -13,6 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Check, Copy, Download } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { stripMarkdownToPlainText } from '@/lib/markdown';
 
 interface ShareCardDialogProps {
   open: boolean;
@@ -54,15 +55,8 @@ function wrapCanvasText(
   return lines;
 }
 
-function stripMarkdown(input: string): string {
-  return input
-    .replace(/^#{1,4}\s+/gm, '')
-    .replace(/\*\*([^*]+)\*\*/g, '$1')
-    .replace(/\*([^*]+)\*/g, '$1')
-    .replace(/^>\s?/gm, '')
-    .replace(/`([^`]+)`/g, '$1')
-    .replace(/\n{2,}/g, ' ')
-    .trim();
+function stripMarkdown(input: string, singleLine = true): string {
+  return stripMarkdownToPlainText(input, { singleLine });
 }
 
 export function ShareCardDialog({
@@ -215,7 +209,7 @@ export function ShareCardDialog({
   };
 
   const handleCopyText = async () => {
-    const cleanExcerpt = excerpt ? `\n\n${stripMarkdown(excerpt)}` : '';
+    const cleanExcerpt = excerpt ? `\n\n${stripMarkdown(excerpt, false)}` : '';
     const fullText = `“${bodyText}”\n— ${title}${cleanExcerpt}`;
     await navigator.clipboard.writeText(fullText);
     setCopied(true);

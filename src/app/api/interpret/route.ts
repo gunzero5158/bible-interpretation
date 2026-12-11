@@ -143,6 +143,7 @@ export async function POST(request: NextRequest) {
           'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',
           Connection: 'keep-alive',
+          'X-Accel-Buffering': 'no',
         },
       });
     }
@@ -157,7 +158,7 @@ You are a warm, approachable Bible study companion speaking to everyday people (
 Guidelines:
 1. Explain Scripture faithfully yet in plain, heartfelt everyday language—avoid dry academic jargon or lecturing.
 2. Cover: what the passage means in plain words, the relatable story/historical context behind it, its comforting heart message, gentle everyday takeaways, and 1-2 related verses.
-3. Format cleanly with warm Markdown headings (###) and concise bullet points (around 350-550 words or characters equivalent).`;
+3. Format cleanly with single-level "### " Markdown headings (never repeat "#" or wrap headings in "**", and avoid "---" dividers) and concise bullet points (around 350-550 words or characters equivalent).`;
 
     const userPrompt = `Please walk me through this Bible passage or reference in a warm, plain-language way (if within biblical study scope):
 

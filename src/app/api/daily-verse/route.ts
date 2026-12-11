@@ -20,11 +20,11 @@ const languagePrompts: Record<Language, string> = {
 };
 
 const reflectionHeadingHints: Record<Language, [string, string]> = {
-  'zh-CN': ['### 陪你读这句经文', '### 给今天的一点温暖'],
-  'zh-TW': ['### 陪你讀這句經文', '### 給今天的一點溫暖'],
-  en: ['### Reading With You', '### A Little Warmth for Today'],
-  ja: ['### この言葉をいっしょに', '### 今日への小さなぬくもり'],
-  ko: ['### 함께 읽는 말씀', '### 오늘을 위한 작은 온기'],
+  'zh-CN': ['陪你读这句经文', '给今天的一点温暖'],
+  'zh-TW': ['陪你讀這句經文', '給今天的一點溫暖'],
+  en: ['Reading With You', 'A Little Warmth for Today'],
+  ja: ['この言葉をいっしょに', '今日への小さなぬくもり'],
+  ko: ['함께 읽는 말씀', '오늘을 위한 작은 온기'],
 };
 
 function normalizeLanguage(raw: string | null): Language {
@@ -60,7 +60,7 @@ export async function GET(request: NextRequest) {
 
 Requirements:
 1. Speak warmly and plainly without heavy church jargon or lecturing (around 200-300 words or characters equivalent).
-2. Structure with two gentle Markdown sections: "${heading1}" and "${heading2}".
+2. Structure with exactly two clean single-level Markdown headings: "### ${heading1}" and "### ${heading2}". Never repeat "#" markers, never wrap headings in "**", and do not insert "---" divider lines.
 3. Connect the verse naturally to real daily life—work stress, family, quiet hope—and leave the reader feeling comforted rather than pressured.`;
 
   const userPrompt = `Please write a warm, relatable companion note for today's verse:

@@ -27,6 +27,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { stripMarkdownToPlainText } from '@/lib/markdown';
 
 export default function CounselPage() {
   const { t, language } = useTranslation();
@@ -124,7 +125,9 @@ export default function CounselPage() {
 
   const handleCopy = async () => {
     if (!content) return;
-    await navigator.clipboard.writeText(`${submittedQuestion}\n\n${content}`);
+    await navigator.clipboard.writeText(
+      `${submittedQuestion}\n\n${stripMarkdownToPlainText(content)}`
+    );
     setCopied(true);
     toast.success(t('copySuccess'));
     setTimeout(() => setCopied(false), 2000);

@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { stripMarkdownToPlainText } from '@/lib/markdown';
 
 interface DailyVerseData {
   id: string;
@@ -143,7 +144,8 @@ export function DailyVerseCard() {
 
   const handleCopy = async () => {
     if (!verse) return;
-    const text = `“${verse.text}”\n— ${verse.ref}\n\n${content}`;
+    const cleanReflection = stripMarkdownToPlainText(content);
+    const text = `“${verse.text}”\n— ${verse.ref}\n\n${cleanReflection}`;
     await navigator.clipboard.writeText(text);
     setCopied(true);
     toast.success(t('copySuccess'));

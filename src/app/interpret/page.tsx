@@ -28,6 +28,7 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { stripMarkdownToPlainText } from '@/lib/markdown';
 
 function InterpretWorkspace() {
   const { t, language } = useTranslation();
@@ -130,7 +131,9 @@ function InterpretWorkspace() {
 
   const handleCopy = async () => {
     if (!content) return;
-    await navigator.clipboard.writeText(`${submittedVerse}\n\n${content}`);
+    await navigator.clipboard.writeText(
+      `${submittedVerse}\n\n${stripMarkdownToPlainText(content)}`
+    );
     setCopied(true);
     toast.success(t('copySuccess'));
     setTimeout(() => setCopied(false), 2000);
