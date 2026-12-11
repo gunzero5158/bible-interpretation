@@ -1108,11 +1108,20 @@ export function getVerseByIndex(index: number, lang: Language): { index: number;
   };
 }
 
-export function getDailyVerseByDate(lang: Language): { index: number; verse: LocalizedVerseView } {
+export function getDailyVerseIndexByUTCDate(): number {
   const now = new Date();
-  const startOfYear = new Date(now.getFullYear(), 0, 0);
-  const dayOfYear = Math.floor((now.getTime() - startOfYear.getTime()) / 86400000);
-  return getVerseByIndex(dayOfYear, lang);
+  const startOfUtcYear = Date.UTC(now.getUTCFullYear(), 0, 0);
+  const todayUtc = Date.UTC(
+    now.getUTCFullYear(),
+    now.getUTCMonth(),
+    now.getUTCDate()
+  );
+  const dayOfYear = Math.floor((todayUtc - startOfUtcYear) / 86400000);
+  return ((dayOfYear % DAILY_VERSES.length) + DAILY_VERSES.length) % DAILY_VERSES.length;
+}
+
+export function getDailyVerseByDate(lang: Language): { index: number; verse: LocalizedVerseView } {
+  return getVerseByIndex(getDailyVerseIndexByUTCDate(), lang);
 }
 
 export function getRandomVerseIndex(excludeIndex?: number): number {
