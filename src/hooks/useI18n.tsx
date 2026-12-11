@@ -1,21 +1,21 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
-import { translations, Language } from '@/lib/i18n.tsx';
+import { translations, type Language } from '@/lib/i18n';
 
 const languageNames: Record<Language, string> = {
   'zh-CN': '简体中文',
   'zh-TW': '繁體中文',
   'en': 'English',
   'ja': '日本語',
-  'ko': '한국어'
+  'ko': '한국어',
 };
 
 function detectLanguage(): Language {
   if (typeof window === 'undefined') return 'zh-CN';
-  
+
   const browserLang = navigator.language;
-  
+
   if (browserLang.startsWith('zh')) {
     return browserLang === 'zh-TW' || browserLang === 'zh-HK' ? 'zh-TW' : 'zh-CN';
   }
@@ -33,16 +33,21 @@ export function useI18n() {
     const savedLang = localStorage.getItem('bible-app-language') as Language | null;
     if (savedLang && translations[savedLang]) {
       setLanguage(savedLang);
+      document.documentElement.lang = savedLang;
     } else {
       const detected = detectLanguage();
       setLanguage(detected);
       localStorage.setItem('bible-app-language', detected);
+      document.documentElement.lang = detected;
     }
   }, []);
 
   const changeLanguage = useCallback((lang: Language) => {
     setLanguage(lang);
     localStorage.setItem('bible-app-language', lang);
+    if (typeof document !== 'undefined') {
+      document.documentElement.lang = lang;
+    }
   }, []);
 
   const t = useCallback(
@@ -50,7 +55,7 @@ export function useI18n() {
       const trans = translations[language];
       const keys = key.split('.');
       let value: unknown = trans;
-      
+
       for (const k of keys) {
         if (value && typeof value === 'object' && k in value) {
           value = (value as Record<string, unknown>)[k];
@@ -58,7 +63,7 @@ export function useI18n() {
           return key;
         }
       }
-      
+
       return typeof value === 'string' ? value : key;
     },
     [language]

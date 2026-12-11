@@ -3,127 +3,145 @@
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { DailyVerseCard } from '@/components/DailyVerseCard';
+import {
+  GothicArchDivider,
+  ManuscriptCorners,
+  RoseWindowBackdrop,
+  SacredCrossEmblem,
+} from '@/components/SacredOrnaments';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { BookOpen, Sparkles, MessageCircle, ArrowRight } from 'lucide-react';
+import { ArrowRight, BookOpen, MessageCircle, Sparkles } from 'lucide-react';
 
 export default function HomePage() {
   const { t } = useTranslation();
 
+  const quoteParts = t('footerVerse').split('—');
+  const quoteBody = quoteParts[0]?.trim() || t('footerVerse');
+  const quoteCite = quoteParts[1]?.trim() || '';
+
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-primary/5 via-background to-background">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent opacity-50" />
-        <div className="container relative mx-auto px-4 py-16 md:py-24">
-          <div className="text-center max-w-3xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium">
-              <Sparkles className="h-4 w-4" />
-              {t('dailyScriptureDesc')}
+    <div className="flex-1">
+      {/* Sanctuary Stained-Glass Hero Section */}
+      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground pb-24 pt-14 md:pt-20 md:pb-28 transition-colors duration-300">
+        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[460px] w-[460px] md:h-[580px] md:w-[580px] text-sanctuary-accent/45 dark:text-gold/65 opacity-80 dark:opacity-55 transition-colors duration-300" />
+
+        <div className="container relative mx-auto px-4">
+          <div className="max-w-3xl mx-auto text-center space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-sanctuary-accent/35 bg-sanctuary-accent/10 text-sanctuary-accent text-xs md:text-sm font-ui tracking-wide">
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('dailyScriptureDesc')}</span>
             </div>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+
+            <div className="flex justify-center">
+              <div className="flex h-14 w-14 items-center justify-center rounded-full border border-sanctuary-accent/40 bg-sanctuary-accent/10 text-sanctuary-accent shadow-xs">
+                <SacredCrossEmblem className="h-7 w-7" />
+              </div>
+            </div>
+
+            <h1 className="font-display text-4xl md:text-6xl font-bold tracking-wide text-sanctuary-foreground leading-tight">
               {t('siteName')}
             </h1>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+
+            <p className="text-base md:text-lg text-sanctuary-muted max-w-2xl mx-auto leading-relaxed">
               {t('footerText')}
             </p>
           </div>
         </div>
       </section>
 
-      {/* Daily Verse Section */}
-      <section className="container mx-auto px-4 -mt-8 relative z-10">
+      {/* Daily Verse Manuscript Card */}
+      <section className="container mx-auto px-4 -mt-14 md:-mt-16 relative z-10 max-w-4xl">
         <DailyVerseCard />
       </section>
 
-      {/* Features Section */}
-      <section className="container mx-auto px-4 py-16 md:py-24">
-        <div className="text-center mb-12">
-          <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
-            Explore His Word
+      {/* Core Ministry & Study Features */}
+      <section className="container mx-auto px-4 py-16 md:py-24 max-w-5xl">
+        <div className="text-center mb-12 space-y-3">
+          <GothicArchDivider className="max-w-xs mx-auto mb-4" />
+          <h2 className="font-display text-3xl md:text-4xl font-bold text-foreground tracking-wide">
+            {t('exploreHeading')}
           </h2>
-          <p className="text-muted-foreground max-w-xl mx-auto">
-            Discover the depth of Scripture through our guided features
+          <p className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base">
+            {t('exploreSubheading')}
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-          <Card className="group hover:shadow-lg transition-all duration-300 border-primary/10 hover:border-primary/30">
-            <CardContent className="p-6">
+        <div className="grid md:grid-cols-2 gap-6">
+          <Card className="group relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/35 hover:border-gold/65 transition-all duration-300">
+            <ManuscriptCorners className="opacity-65 group-hover:opacity-100 transition-opacity" />
+            <CardContent className="p-7 md:p-8 flex flex-col justify-between h-full space-y-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 group-hover:bg-primary/15 transition-colors">
-                  <BookOpen className="h-6 w-6 text-primary" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/35 bg-primary/10 text-primary group-hover:bg-primary/15 transition-colors">
+                  <BookOpen className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <div className="flex-1 space-y-2">
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {t('scriptureInterpretation')}
+                <div className="space-y-2">
+                  <h3 className="font-display text-2xl font-bold text-foreground">
+                    {t('features.interpret.title')}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t('scriptureInterpretationDesc')}
+                    {t('features.interpret.desc')}
                   </p>
-                  <Link href="/interpret">
-                    <Button variant="link" className="p-0 h-auto text-primary">
-                      {t('interpretBtn')}
-                      <ArrowRight className="h-4 w-4 ml-1" />
-                    </Button>
-                  </Link>
                 </div>
+              </div>
+              <div className="pt-2">
+                <Link href="/interpret">
+                  <Button variant="outline" className="gap-2 font-ui text-xs border-gold/40 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <span>{t('interpretBtn')}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
 
-          <Card className="group hover:shadow-lg transition-all duration-300 border-primary/10 hover:border-primary/30">
-            <CardContent className="p-6">
+          <Card className="group relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/35 hover:border-gold/65 transition-all duration-300">
+            <ManuscriptCorners className="opacity-65 group-hover:opacity-100 transition-opacity" />
+            <CardContent className="p-7 md:p-8 flex flex-col justify-between h-full space-y-6">
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 group-hover:bg-primary/15 transition-colors">
-                  <MessageCircle className="h-6 w-6 text-primary" />
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gold/35 bg-crimson/10 text-crimson group-hover:bg-crimson/15 transition-colors">
+                  <MessageCircle className="h-6 w-6" aria-hidden="true" />
                 </div>
-                <div className="flex-1 space-y-2">
-                  <h3 className="text-lg font-semibold text-foreground">
-                    {t('scriptureCounsel')}
+                <div className="space-y-2">
+                  <h3 className="font-display text-2xl font-bold text-foreground">
+                    {t('features.counsel.title')}
                   </h3>
                   <p className="text-sm text-muted-foreground leading-relaxed">
-                    {t('scriptureCounselDesc')}
+                    {t('features.counsel.desc')}
                   </p>
-                  <Link href="/counsel">
-                    <Button variant="link" className="p-0 h-auto text-primary">
-                      {t('counselBtn')}
-                      <ArrowRight className="h-4 w-4 ml-1" />
-                    </Button>
-                  </Link>
                 </div>
+              </div>
+              <div className="pt-2">
+                <Link href="/counsel">
+                  <Button variant="outline" className="gap-2 font-ui text-xs border-gold/40 group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
+                    <span>{t('counselBtn')}</span>
+                    <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button>
+                </Link>
               </div>
             </CardContent>
           </Card>
         </div>
       </section>
 
-      {/* Scripture Quote */}
-      <section className="bg-primary/5 py-16">
+      {/* Quiet Scripture Meditation Banner */}
+      <section className="border-t border-gold/20 bg-secondary/45 dark:bg-card/35 py-16">
         <div className="container mx-auto px-4">
           <div className="max-w-2xl mx-auto text-center space-y-4">
-            <Quote className="h-8 w-8 text-primary/40 mx-auto" />
-            <blockquote className="text-xl md:text-2xl font-medium text-foreground/90 italic leading-relaxed">
-              {t('footerVerse').split('—')[0]}
+            <span className="font-ui text-[11px] uppercase tracking-[0.2em] text-crimson font-semibold">
+              {t('scriptureQuoteBannerLabel')}
+            </span>
+            <blockquote className="font-display text-2xl md:text-3xl font-semibold text-foreground/95 italic leading-relaxed">
+              {quoteBody}
             </blockquote>
-            <cite className="text-sm text-muted-foreground not-italic">
-              {t('footerVerse').split('—')[1]}
-            </cite>
+            {quoteCite && (
+              <cite className="block text-sm text-primary font-medium not-italic tracking-wide">
+                — {quoteCite}
+              </cite>
+            )}
           </div>
         </div>
       </section>
     </div>
-  );
-}
-
-function Quote({ className }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="currentColor"
-    >
-      <path d="M4.583 17.321C3.553 16.227 3 15 3 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179zm10 0C13.553 16.227 13 15 13 13.011c0-3.5 2.457-6.637 6.03-8.188l.893 1.378c-3.335 1.804-3.987 4.145-4.247 5.621.537-.278 1.24-.375 1.929-.311 1.804.167 3.226 1.648 3.226 3.489a3.5 3.5 0 01-3.5 3.5c-1.073 0-2.099-.49-2.748-1.179z" />
-    </svg>
   );
 }

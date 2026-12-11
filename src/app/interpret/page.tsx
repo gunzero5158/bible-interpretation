@@ -1,216 +1,364 @@
 'use client';
 
-import { useState, useCallback } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { useTranslation } from '@/hooks/I18nProvider';
-import { Navigation } from '@/components/Navigation';
-import { Footer } from '@/components/Footer';
+import { quickInterpretVerses } from '@/lib/i18n';
+import {
+  GothicArchDivider,
+  ManuscriptCorners,
+  RoseWindowBackdrop,
+} from '@/components/SacredOrnaments';
+import { ScriptureMarkdown } from '@/components/ScriptureMarkdown';
+import { ShareCardDialog } from '@/components/ShareCardDialog';
+import { SupportInlinePrompt } from '@/components/SupportDialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Textarea } from '@/components/ui/textarea';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
-import { BookOpen, Send, Sparkles, Copy, Check } from 'lucide-react';
+import {
+  BookOpen,
+  Check,
+  Copy,
+  Feather,
+  ImageIcon,
+  Info,
+  Sparkles,
+} from 'lucide-react';
+import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
-export default function InterpretPage() {
+function InterpretWorkspace() {
   const { t, language } = useTranslation();
+  const searchParams = useSearchParams();
   const [verse, setVerse] = useState('');
+  const [submittedVerse, setSubmittedVerse] = useState('');
   const [content, setContent] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isRefused, setIsRefused] = useState(false);
+  const [isDemoMode, setIsDemoMode] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  const [shareOpen, setShareOpen] = useState(false);
 
-  const handleInterpret = useCallback(async () => {
-    if (!verse.trim()) return;
+  const runInterpretation = useCallback(
+    async (targetVerse: string) => {
+      const trimmed = targetVerse.trim();
+      if (!trimmed) return;
 
-    setIsLoading(true);
-    setError(null);
-    setContent('');
+      setSubmittedVerse(trimmed);
+      setIsLoading(true);
+      setError(null);
+      setContent('');
+      setIsRefused(false);
+      setIsDemoMode(false);
 
-    try {
-      const response = await fetch('/api/interpret', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ verse: verse.trim(), lang: language }),
-      });
+      try {
+        const response = await fetch('/api/interpret', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ verse: trimmed, lang: language }),
+        });
 
-      if (!response.ok) {
-        throw new Error('Failed to interpret verse');
-      }
+        if (!response.ok) {
+          throw new Error('Failed to interpret verse');
+        }
 
-      const reader = response.body?.getReader();
-      if (!reader) throw new Error('No reader available');
+        const reader = response.body?.getReader();
+        if (!reader) throw new Error('No reader available');
 
-      const decoder = new TextDecoder();
-      let buffer = '';
+        const decoder = new TextDecoder();
+        let buffer = '';
 
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
 
-        buffer += decoder.decode(value, { stream: true });
-        const lines = buffer.split('\n');
-        buffer = lines.pop() || '';
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split('\n');
+          buffer = lines.pop() || '';
 
-        for (const line of lines) {
-          if (line.startsWith('data: ')) {
+          for (const line of lines) {
+            if (!line.startsWith('data: ')) continue;
             try {
               const data = JSON.parse(line.slice(6));
+              if (data.refused) {
+                setIsRefused(true);
+              }
               if (data.content) {
                 setContent((prev) => prev + data.content);
+              }
+              if (data.mode === 'demo') {
+                setIsDemoMode(true);
+              }
+              if (data.error) {
+                setError(t('error'));
               }
               if (data.done) {
                 setIsLoading(false);
               }
             } catch {
-              // Ignore parse errors
+              // Ignore partial SSE lines
             }
           }
         }
+      } catch {
+        setError(t('error'));
+        setIsLoading(false);
       }
-    } catch (err) {
-      setError(t('error'));
-      setIsLoading(false);
-    }
-  }, [verse, language, t]);
+    },
+    [language, t]
+  );
 
-  const handleCopy = async () => {
-    if (content) {
-      await navigator.clipboard.writeText(content);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+  useEffect(() => {
+    const initialVerse = searchParams.get('verse');
+    if (initialVerse) {
+      setVerse(initialVerse);
     }
+  }, [searchParams]);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    runInterpretation(verse);
   };
 
+  const handleQuickSelect = (sample: string) => {
+    setVerse(sample);
+    runInterpretation(sample);
+  };
+
+  const handleCopy = async () => {
+    if (!content) return;
+    await navigator.clipboard.writeText(`${submittedVerse}\n\n${content}`);
+    setCopied(true);
+    toast.success(t('copySuccess'));
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  const samples = quickInterpretVerses[language] || quickInterpretVerses['zh-CN'];
+
   return (
-    <div className="min-h-screen flex flex-col">
-      <Navigation />
-
-      <main className="flex-1">
-        {/* Header */}
-        <section className="bg-gradient-to-b from-primary/5 via-background to-background py-12 md:py-16">
-          <div className="container mx-auto px-4 text-center">
-            <div className="inline-flex items-center justify-center h-16 w-16 rounded-full bg-primary/10 mb-6">
-              <BookOpen className="h-8 w-8 text-primary" />
-            </div>
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
-              {t('scriptureInterpretation')}
-            </h1>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              {t('scriptureInterpretationDesc')}
-            </p>
+    <div className="flex-1">
+      {/* Sanctuary Header */}
+      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-12 md:py-16 transition-colors duration-300">
+        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
+        <div className="container relative mx-auto px-4 text-center space-y-4">
+          <div className="inline-flex items-center justify-center h-14 w-14 rounded-full border border-sanctuary-accent/40 bg-sanctuary-accent/10 text-sanctuary-accent">
+            <BookOpen className="h-6 w-6" aria-hidden="true" />
           </div>
-        </section>
+          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-wide">
+            {t('scriptureInterpretation')}
+          </h1>
+          <p className="text-sanctuary-muted max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+            {t('scriptureInterpretationDesc')}
+          </p>
+        </div>
+      </section>
 
-        {/* Form Section */}
-        <section className="container mx-auto px-4 py-8">
-          <div className="max-w-3xl mx-auto">
-            <Card className="border-primary/20">
-              <CardContent className="p-6 md:p-8 space-y-6">
-                <div className="space-y-3">
-                  <Label htmlFor="verse" className="text-base font-medium">
-                    {t('scriptureInterpretation')}
-                  </Label>
-                  <Input
-                    id="verse"
-                    placeholder={t('inputPlaceholder')}
-                    value={verse}
-                    onChange={(e) => setVerse(e.target.value)}
-                    className="text-base py-6"
-                    disabled={isLoading}
-                  />
+      {/* Form & Reading Sanctuary */}
+      <section className="container mx-auto px-4 py-10 max-w-3xl">
+        <Card className="relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/40">
+          <ManuscriptCorners />
+          <CardContent className="p-6 md:p-8 space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="space-y-2.5">
+                <Label htmlFor="verse" className="text-base font-semibold flex items-center gap-2">
+                  <BookOpen className="h-4 w-4 text-primary" aria-hidden="true" />
+                  <span>{t('scriptureInterpretation')}</span>
+                </Label>
+                <Input
+                  id="verse"
+                  placeholder={t('inputPlaceholder')}
+                  value={verse}
+                  onChange={(e) => setVerse(e.target.value)}
+                  className="text-base py-6 bg-background/70 border-gold/35 focus-visible:ring-primary"
+                  disabled={isLoading}
+                />
+              </div>
+
+              {/* Quick Verse Chips */}
+              <div className="space-y-2">
+                <p className="font-ui text-xs text-muted-foreground">{t('quickVersesLabel')}</p>
+                <div className="flex flex-wrap gap-2">
+                  {samples.map((item) => (
+                    <button
+                      key={item}
+                      type="button"
+                      disabled={isLoading}
+                      onClick={() => handleQuickSelect(item)}
+                      className={cn(
+                        'font-ui text-xs px-3 py-1.5 rounded-full border transition-colors cursor-pointer',
+                        verse === item
+                          ? 'bg-primary text-primary-foreground border-primary'
+                          : 'bg-secondary/65 text-foreground/85 border-gold/30 hover:bg-accent'
+                      )}
+                    >
+                      {item}
+                    </button>
+                  ))}
                 </div>
+              </div>
 
+              <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
                 <Button
-                  onClick={handleInterpret}
+                  type="submit"
                   disabled={isLoading || !verse.trim()}
-                  className="w-full md:w-auto gap-2"
+                  className="w-full sm:w-auto gap-2 font-ui"
                   size="lg"
                 >
                   {isLoading ? (
                     <>
-                      <Spinner className="h-4 w-4" />
-                      {t('interpreting')}
+                      <Spinner size="sm" />
+                      <span>{t('interpreting')}</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="h-4 w-4" />
-                      {t('interpretBtn')}
+                      <Sparkles className="h-4 w-4" aria-hidden="true" />
+                      <span>{t('interpretBtn')}</span>
                     </>
                   )}
                 </Button>
+              </div>
+            </form>
 
-                {error && (
-                  <div className="text-destructive text-sm text-center">
-                    {error}
-                    <Button
-                      variant="link"
-                      size="sm"
-                      onClick={handleInterpret}
-                      className="ml-2"
-                    >
-                      {t('tryAgain')}
-                    </Button>
-                  </div>
-                )}
-              </CardContent>
-            </Card>
+            <p className="font-ui text-xs text-muted-foreground border-t border-border/60 pt-4 leading-relaxed">
+              {t('interpretFocusNotice')}
+            </p>
 
-            {/* Result Section */}
-            {content && (
-              <Card className="mt-8 border-primary/20">
-                <CardContent className="p-6 md:p-8">
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="flex items-center gap-2">
-                      <Sparkles className="h-5 w-5 text-primary" />
-                      <h3 className="font-semibold text-foreground">
-                        {t('interpretation')}
-                      </h3>
-                    </div>
+            {error && (
+              <div className="text-destructive text-sm text-center font-ui">
+                {error}
+                <Button
+                  type="button"
+                  variant="link"
+                  size="sm"
+                  onClick={() => runInterpretation(verse)}
+                  className="ml-2"
+                >
+                  {t('tryAgain')}
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+
+        {/* Interpretation or Guardrail Response Card */}
+        {(content || isLoading) && (
+          <Card
+            className={cn(
+              'mt-8 relative overflow-hidden bg-card/95 parchment-surface manuscript-frame',
+              isRefused ? 'border-gold/55' : 'border-gold/40'
+            )}
+          >
+            <ManuscriptCorners />
+            <CardContent className="p-6 md:p-9 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  {isRefused ? (
+                    <Feather className="h-5 w-5 text-primary" aria-hidden="true" />
+                  ) : (
+                    <Sparkles className="h-5 w-5 text-primary" aria-hidden="true" />
+                  )}
+                  <h3 className="font-display text-xl font-bold text-foreground">
+                    {isRefused ? t('guardrailNoticeTitle') : t('interpretation')}
+                  </h3>
+                </div>
+
+                {content && !isRefused && (
+                  <div className="flex items-center gap-2">
                     <Button
+                      type="button"
                       variant="ghost"
                       size="sm"
                       onClick={handleCopy}
-                      className="gap-1"
+                      className="gap-1.5 font-ui text-xs"
                     >
                       {copied ? (
-                        <>
-                          <Check className="h-4 w-4 text-green-500" />
-                          {t('copySuccess')}
-                        </>
+                        <Check className="h-3.5 w-3.5 text-emerald-600" />
                       ) : (
-                        <>
-                          <Copy className="h-4 w-4" />
-                          {t('share')}
-                        </>
+                        <Copy className="h-3.5 w-3.5" />
                       )}
+                      <span>{copied ? t('copySuccess') : t('copyText')}</span>
+                    </Button>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setShareOpen(true)}
+                      className="gap-1.5 font-ui text-xs border-gold/35"
+                    >
+                      <ImageIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                      <span>{t('createShareCard')}</span>
                     </Button>
                   </div>
+                )}
+              </div>
 
-                  {verse && (
-                    <div className="bg-primary/5 rounded-lg p-4 mb-6 border border-primary/10">
-                      <p className="text-sm text-muted-foreground mb-1">
-                        {t('scriptureInterpretation')}
-                      </p>
-                      <p className="text-foreground/90 font-medium">{verse}</p>
-                    </div>
+              <GothicArchDivider />
+
+              {submittedVerse && (
+                <div className="rounded-xl bg-secondary/55 dark:bg-secondary/35 p-4 border border-gold/25">
+                  <p className="font-ui text-xs text-muted-foreground mb-1">{t('yourVerse')}</p>
+                  <p className="text-foreground font-semibold">{submittedVerse}</p>
+                </div>
+              )}
+
+              {content ? (
+                <div className="space-y-3">
+                  <ScriptureMarkdown content={content} />
+                  {isLoading && (
+                    <span
+                      aria-hidden="true"
+                      className="inline-block h-4 w-0.5 bg-primary animate-pulse align-middle"
+                    />
                   )}
+                </div>
+              ) : (
+                <div className="flex items-center gap-2.5 py-4 text-muted-foreground font-ui text-sm">
+                  <Spinner size="sm" className="text-primary" />
+                  <span>{t('interpreting')}</span>
+                </div>
+              )}
 
-                  <div className="prose prose-sm max-w-none text-foreground/80 leading-relaxed">
-                    {content}
-                    {isLoading && <span className="animate-pulse">|</span>}
-                  </div>
-                </CardContent>
-              </Card>
-            )}
-          </div>
-        </section>
-      </main>
+              {isDemoMode && !isLoading && !isRefused && (
+                <div className="flex items-start gap-2 rounded-lg border border-gold/25 bg-secondary/40 px-3.5 py-2.5 text-xs font-ui text-muted-foreground">
+                  <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>{t('demoModeNotice')}</span>
+                </div>
+              )}
 
-      <Footer />
+              {!isLoading && content && !isRefused && (
+                <SupportInlinePrompt className="border-t border-gold/20 pt-3" />
+              )}
+            </CardContent>
+          </Card>
+        )}
+      </section>
+
+      {submittedVerse && content && !isRefused && (
+        <ShareCardDialog
+          open={shareOpen}
+          onOpenChange={setShareOpen}
+          title={submittedVerse}
+          bodyText={submittedVerse}
+          excerpt={content}
+        />
+      )}
     </div>
+  );
+}
+
+export default function InterpretPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="flex-1 flex items-center justify-center py-24">
+          <Spinner size="lg" className="text-primary" />
+        </div>
+      }
+    >
+      <InterpretWorkspace />
+    </Suspense>
   );
 }

@@ -1,0 +1,28 @@
+[Unit]
+Description=Light of the Word (微光圣言) Next.js Server
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/bible-interpretation/.next/standalone
+Environment=NODE_ENV=production
+Environment=PORT=5000
+Environment=HOSTNAME=127.0.0.1
+EnvironmentFile=/opt/bible-interpretation/.env.local
+ExecStart=/usr/bin/node /opt/bible-interpretation/.next/standalone/server.js
+Restart=always
+RestartSec=5
+
+# Protect 1GB RAM host from runaway memory usage while leaving room for Caddy/OS
+MemoryMax=650M
+NoNewPrivileges=true
+PrivateTmp=true
+
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=bible-interpretation
+
+[Install]
+WantedBy=multi-user.target

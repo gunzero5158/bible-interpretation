@@ -1,34 +1,67 @@
 'use client';
 
 import { useTranslation } from '@/hooks/I18nProvider';
-import { Heart, BookOpen } from 'lucide-react';
+import { useSupportDialog } from '@/components/SupportDialog';
+import { Button } from '@/components/ui/button';
+import {
+  GothicArchDivider,
+  IchthysMark,
+  SacredCrossEmblem,
+} from '@/components/SacredOrnaments';
+import { Heart } from 'lucide-react';
 
 export function Footer() {
   const { t } = useTranslation();
+  const { openSupportDialog } = useSupportDialog();
 
   return (
-    <footer className="border-t border-border/50 bg-muted/30">
+    <footer className="border-t border-gold/25 bg-secondary/45 dark:bg-card/50 mt-auto">
       <div className="container mx-auto px-4 py-12">
-        <div className="text-center space-y-6">
-          <div className="flex items-center justify-center gap-2">
-            <BookOpen className="h-5 w-5 text-primary" />
-            <span className="text-lg font-medium">{t('siteName')}</span>
+        <div className="max-w-2xl mx-auto text-center space-y-6">
+          <GothicArchDivider className="max-w-xs mx-auto" />
+
+          <div className="flex items-center justify-center gap-2.5 text-primary">
+            <SacredCrossEmblem className="h-5 w-5" />
+            <span className="font-display text-xl font-semibold text-foreground tracking-wide">
+              {t('siteName')}
+            </span>
           </div>
 
-          <p className="text-muted-foreground text-sm max-w-md mx-auto">
+          <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
             {t('footerText')}
           </p>
 
-          <div className="bg-card/50 rounded-lg p-4 max-w-lg mx-auto border border-border/30">
-            <p className="text-sm text-foreground/80 italic leading-relaxed">
+          <div className="rounded-xl border border-gold/30 bg-card/75 px-6 py-4 shadow-xs">
+            <p className="text-sm md:text-base text-foreground/85 italic leading-relaxed">
               {t('footerVerse')}
             </p>
           </div>
 
-          <div className="pt-6 border-t border-border/30">
-            <p className="text-xs text-muted-foreground flex items-center justify-center gap-1">
-              Made with <Heart className="h-3 w-3 text-primary/60" /> for believers
+          <div className="rounded-xl border border-gold/35 bg-card/85 px-6 py-5 shadow-xs space-y-3">
+            <div className="flex items-center justify-center gap-2 text-crimson">
+              <Heart className="h-4 w-4" aria-hidden="true" />
+              <span className="font-display text-lg font-semibold text-foreground">
+                {t('supportFooterTitle')}
+              </span>
+            </div>
+            <p className="font-ui text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
+              {t('supportFooterDesc')}
             </p>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={openSupportDialog}
+              className="gap-1.5 font-ui text-xs border-gold/40 hover:bg-primary hover:text-primary-foreground transition-colors"
+            >
+              <Heart className="h-3.5 w-3.5 text-crimson group-hover:text-current" aria-hidden="true" />
+              <span>{t('supportFooterBtn')}</span>
+            </Button>
+          </div>
+
+          <div className="pt-4 flex flex-col items-center gap-2 text-xs text-muted-foreground font-ui">
+            <IchthysMark className="text-gold/75" />
+            <p className="tracking-wider uppercase text-[11px]">{t('footerColophon')}</p>
           </div>
         </div>
       </div>

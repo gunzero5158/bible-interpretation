@@ -2,32 +2,75 @@ export type Language = 'zh-CN' | 'zh-TW' | 'en' | 'ja' | 'ko';
 
 export interface TranslationStrings {
   siteName: string;
+  siteTaglineShort: string;
+  siteSubtitle: string;
   home: string;
   interpret: string;
   counsel: string;
   language: string;
+  themeLight: string;
+  themeDark: string;
+  toggleTheme: string;
+  supportNavBtn: string;
+  supportInlinePrompt: string;
+  supportFooterTitle: string;
+  supportFooterDesc: string;
+  supportFooterBtn: string;
+  supportDialogTitle: string;
+  supportDialogDesc: string;
+  supportDialogVerse: string;
+  supportDialogGraceNote: string;
+  supportChannelBmcDesc: string;
+  supportChannelKofiDesc: string;
+  supportChannelPaypalDesc: string;
+  supportComingSoonTag: string;
+  supportNotConfigured: string;
+  supportCloseBtn: string;
   dailyScripture: string;
   dailyScriptureDesc: string;
   todaysVerse: string;
   interpretation: string;
   refreshDaily: string;
+  anotherVerse: string;
+  deepInterpret: string;
+  createShareCard: string;
   scriptureInterpretation: string;
   scriptureInterpretationDesc: string;
   inputPlaceholder: string;
   interpretBtn: string;
   interpreting: string;
+  interpretFocusNotice: string;
+  quickVersesLabel: string;
   scriptureCounsel: string;
   scriptureCounselDesc: string;
   counselPlaceholder: string;
   counselBtn: string;
   seekingCounsel: string;
+  counselFocusNotice: string;
+  quickTopicsLabel: string;
+  divineGuidance: string;
+  yourQuestion: string;
+  yourVerse: string;
+  guardrailNoticeTitle: string;
+  demoModeNotice: string;
   loading: string;
   error: string;
   tryAgain: string;
+  copyText: string;
   copySuccess: string;
   share: string;
+  shareCardTitle: string;
+  shareCardDesc: string;
+  cardThemeMorning: string;
+  cardThemeSanctuary: string;
+  downloadCard: string;
+  downloadingCard: string;
+  exploreHeading: string;
+  exploreSubheading: string;
+  scriptureQuoteBannerLabel: string;
   footerText: string;
   footerVerse: string;
+  footerColophon: string;
   features: {
     daily: { title: string; desc: string };
     interpret: { title: string; desc: string };
@@ -35,220 +78,511 @@ export interface TranslationStrings {
   };
 }
 
+export const quickInterpretVerses: Record<Language, string[]> = {
+  'zh-CN': [
+    '约翰福音 3:16',
+    '诗篇 23:1-4',
+    '腓立比书 4:6-7',
+    '罗马书 8:28',
+    '以赛亚书 40:31',
+    '马太福音 11:28',
+  ],
+  'zh-TW': [
+    '約翰福音 3:16',
+    '詩篇 23:1-4',
+    '腓立比書 4:6-7',
+    '羅馬書 8:28',
+    '以賽亞書 40:31',
+    '馬太福音 11:28',
+  ],
+  en: [
+    'John 3:16',
+    'Psalm 23:1-4',
+    'Philippians 4:6-7',
+    'Romans 8:28',
+    'Isaiah 40:31',
+    'Matthew 11:28',
+  ],
+  ja: [
+    'ヨハネによる福音書 3:16',
+    '詩編 23:1-4',
+    'ピリピ人への手紙 4:6-7',
+    'ローマ人への手紙 8:28',
+    'イザヤ書 40:31',
+    'マタイによる福音書 11:28',
+  ],
+  ko: [
+    '요한복음 3:16',
+    '시편 23:1-4',
+    '빌립보서 4:6-7',
+    '로마서 8:28',
+    '이사야 40:31',
+    '마태복음 11:28',
+  ],
+};
+
+export const quickCounselPrompts: Record<Language, string[]> = {
+  'zh-CN': [
+    '最近工作和生活压得人喘不过气，晚上老是睡不着，圣经里有没有能让我安心一点的话？',
+    '被亲近的人伤了心，嘴上说算了，心里还是过不去，该怎么慢慢放下和原谅？',
+    '很想把信仰带给我的平安分享给父母，又怕他们觉得我在说教，该怎么自然开口？',
+    '想和几位好奇圣经的朋友一起读《约翰福音 3:16》，能帮我理一份轻松温暖的聊天提纲吗？',
+  ],
+  'zh-TW': [
+    '最近工作和生活壓得人喘不過氣，晚上老是睡不著，聖經裡有沒有能讓我安心一點的話？',
+    '被親近的人傷了心，嘴上說算了，心裡還是過不去，該怎麼慢慢放下和原諒？',
+    '很想把信仰帶給我的平安分享給父母，又怕他們覺得我在說教，該怎麼自然開口？',
+    '想和幾位好奇聖經的朋友一起讀《約翰福音 3:16》，能幫我理一份輕鬆溫暖的聊天提綱嗎？',
+  ],
+  en: [
+    'Work and life feel heavy lately and I struggle to sleep at night. What words in the Bible can bring peace?',
+    'Someone close hurt me deeply. I want to let go of the bitterness, but my heart still aches—how do I begin to forgive?',
+    'I want to share the peace of my faith with my parents without sounding preachy. How can I open up gently?',
+    'Help me prepare a warm, relaxed conversation guide on John 3:16 for friends who are new to the Bible.',
+  ],
+  ja: [
+    '仕事や日々の重荷で夜も眠れないほど疲れています。心をそっと落ち着かせてくれる聖書の言葉はありますか？',
+    '大切な人に傷つけられ、頭では赦したいのに心が追いつきません。どう向き合えばよいでしょうか？',
+    '押しつけにならず、大切な家族に信仰の温かさを自然に伝えるにはどうすればよいでしょうか？',
+    '聖書が初めての友人たちと「ヨハネ 3:16」を気軽に語り合える、優しい進行メモを作ってもらえますか？',
+  ],
+  ko: [
+    '요즘 일과 삶이 버거워 밤마다 잠을 이루기 어렵습니다. 마음을 다독여 주는 성경 말씀이 있을까요?',
+    '가까운 사람에게 깊은 상처를 받았는데 말처럼 쉽게 용서가 되지 않습니다. 마음을 어떻게 추스르면 좋을까요?',
+    '부담스럽지 않게 부모님께 신앙이 준 평안을 따뜻하게 나누고 싶은데, 어떻게 대화를 시작하면 좋을까요?',
+    '성경이 처음인 친구들과 요한복음 3장 16절을 편안하게 나눌 수 있는 소모임 대화 가이드를 부탁해요.',
+  ],
+};
+
 export const translations: Record<Language, TranslationStrings> = {
   'zh-CN': {
-    siteName: '圣经解读',
+    siteName: '微光圣言',
+    siteTaglineShort: '愿你得着平安',
+    siteSubtitle: '累了就坐会儿 · 在古老的经文里，找一点亮光与安慰',
     home: '首页',
-    interpret: '经文解读',
-    counsel: '经文解惑',
+    interpret: '读懂圣经',
+    counsel: '倾诉与分享',
     language: '语言',
-    dailyScripture: '每日经文',
-    dailyScriptureDesc: '每日更新，品味神的话语',
-    todaysVerse: '今日经文',
-    interpretation: '经文解读',
-    refreshDaily: '每日自动更新',
-    scriptureInterpretation: '经文解读',
-    scriptureInterpretationDesc: '输入圣经经文，获取深入解读',
-    inputPlaceholder: '请输入圣经经文，如：约翰福音 3:16',
-    interpretBtn: '解读经文',
-    interpreting: '解读中...',
-    scriptureCounsel: '经文解惑',
-    scriptureCounselDesc: '分享您的困惑，神的话语将指引您',
-    counselPlaceholder: '请描述您的烦恼或疑问，如：最近工作压力很大，不知道如何面对',
-    counselBtn: '寻求解答',
-    seekingCounsel: '寻求解答中...',
-    loading: '加载中...',
-    error: '出错了',
-    tryAgain: '重试',
-    copySuccess: '复制成功',
+    themeLight: '晨曦暖卷',
+    themeDark: '夜间烛光',
+    toggleTheme: '切换晨曦暖卷或夜间烛光模式',
+    supportNavBtn: '支持微光',
+    supportInlinePrompt: '如果这番话给了你一点安慰，欢迎帮这盏小灯续一点油',
+    supportFooterTitle: '让这盏微光一直亮着',
+    supportFooterDesc: '本站永久免费、没有任何广告，仅凭自愿支持分担服务器与每日 AI 伴读接口开销。',
+    supportFooterBtn: '支持网站运行',
+    supportDialogTitle: '为「微光圣言」续一点油',
+    supportDialogDesc: '这里没有任何广告或付费门槛，纯靠同行者们的自愿心意维持服务器、域名与每日 AI 接口成本，好让每一个路过疲惫的人都能随时免费进来歇一歇。',
+    supportDialogVerse: '“各人要随本心所酌定的，不要作难，不要勉强，因为捐得乐意的人是神所喜爱的。” — 哥林多后书 9:7',
+    supportDialogGraceNote: '如果现在手头不宽裕也完全没关系——把这里分享给正经历低谷的朋友，或为我们简短祷告，同样是最珍贵的支持。',
+    supportChannelBmcDesc: '通过海外信用卡 / Apple Pay 请我喝杯咖啡',
+    supportChannelKofiDesc: '零平台抽成的轻巧心意支持',
+    supportChannelPaypalDesc: '使用 PayPal 国际安全支持',
+    supportComingSoonTag: '整理中',
+    supportNotConfigured: '站长正在整理该支持链接，可先通过分享或祷告来支持我们。',
+    supportCloseBtn: '先回到阅读',
+    dailyScripture: '今日寄语',
+    dailyScriptureDesc: '每天一句温暖的话，陪你走过日常',
+    todaysVerse: '今日寄语',
+    interpretation: '温暖伴读',
+    refreshDaily: '每一天，都有新的盼望',
+    anotherVerse: '换一句看看',
+    deepInterpret: '细读这句经文',
+    createShareCard: '做成精美卡片',
+    scriptureInterpretation: '一起读懂圣经',
+    scriptureInterpretationDesc: '不管是偶然听过的一句经文，还是读不太懂的段落，写下来，我们用平实温暖的话陪你慢慢读懂它',
+    inputPlaceholder: '写下你想读的经文或章节，比如：约翰福音 3:16、诗篇 23 篇……',
+    interpretBtn: '一起读懂它',
+    interpreting: '正在为你细细品读...',
+    interpretFocusNotice: '这里是一处安静读经的小角落，我们只聊圣经里的话语与故事，把片刻时光留给内心吧。',
+    quickVersesLabel: '不知道读哪句？先挑一句经典看看',
+    scriptureCounsel: '倾诉心事与分享温暖',
+    scriptureCounselDesc: '心里累了可以写下来在圣经里找安慰，想向亲友温和地分享信仰或准备轻松读经提纲也欢迎聊聊',
+    counselPlaceholder: '最近有委屈、焦虑、拿不定主意的事，或者想把信仰里的平安自然地分享给家人朋友？放心写下来，我们一起在圣经里找亮光……',
+    counselBtn: '写好了，听听回信',
+    seekingCounsel: '正在认真听你倾诉，为你寻找亮光...',
+    counselFocusNotice: '这里是一间陪你读经、聊心事、聊信仰分享的安静小屋，愿你在这里放慢脚步、心里轻省一点。',
+    quickTopicsLabel: '也可以点下面的一句话，作为聊天的开始',
+    divineGuidance: '给你的温暖回信',
+    yourQuestion: '你刚刚写下的话',
+    yourVerse: '正在一起读的经文',
+    guardrailNoticeTitle: '轻轻和你说一声',
+    demoModeNotice: '当前正在展示精选离线伴读示范；在本地配置好 GEMINI_API_KEY 或 OPENAI_API_KEY 后，就能随时与你实时对话啦。',
+    loading: '稍候片刻...',
+    error: '网络开了一点小差，稍等一下再试试看吧',
+    tryAgain: '再试一次',
+    copyText: '复制文字',
+    copySuccess: '已帮你复制好啦',
     share: '分享',
-    footerText: '愿神的话语照亮您的道路',
-    footerVerse: '"你的话是我脚前的灯，是我路上的光" — 诗篇 119:105',
+    shareCardTitle: '制作一份温暖书签',
+    shareCardDesc: '把这句打动你的话做成精致卡片，存在手机里提醒自己，或送给牵挂的人',
+    cardThemeMorning: '晨曦暖纸',
+    cardThemeSanctuary: '烛光夜蓝',
+    downloadCard: '保存这份卡片',
+    downloadingCard: '正在为你绘制...',
+    exploreHeading: '累了的时候，进来坐一会儿',
+    exploreSubheading: '无论你是否读过圣经，这里都欢迎你用最自在的方式，遇见一份安静的力量',
+    scriptureQuoteBannerLabel: '送给你的一句话',
+    footerText: '生活难免有风雨，愿这里的一句经文、一段陪伴，能给你一点安慰与亮光',
+    footerVerse: '“你的话是我脚前的灯，是我路上的光。” — 诗篇 119:105',
+    footerColophon: '愿平安与盼望常伴你左右 · 微光圣言',
     features: {
       daily: {
-        title: '每日经文',
-        desc: '每天为您精选一段圣经经文，配合深度解读，帮助您灵命成长。'
+        title: '今日寄语',
+        desc: '每天挑一句温柔有力的圣经短句陪你开启一天，不长、不累，刚好暖心。',
       },
       interpret: {
-        title: '经文解读',
-        desc: '无论您想深入理解哪段经文，AI都能为您提供详尽的属灵洞见。'
+        title: '一起读懂圣经',
+        desc: '不掉书袋、不说难懂的术语，把古老经文背后的故事与温度，讲给今天的你听。',
       },
       counsel: {
-        title: '经文解惑',
-        desc: '将您的困惑带到神面前，让祂的话语成为您生活的指引。'
-      }
-    }
+        title: '说说心里话 · 分享温暖',
+        desc: '心里堵着难受时来这里聊聊，让圣经接住你的疲惫；也可以一起准备给亲友的温暖分享。',
+      },
+    },
   },
   'zh-TW': {
-    siteName: '聖經解讀',
+    siteName: '微光聖言',
+    siteTaglineShort: '願你得著平安',
+    siteSubtitle: '累了就坐會兒 · 在古老的經文裡，找一點亮光與安慰',
     home: '首頁',
-    interpret: '經文解讀',
-    counsel: '經文解惑',
+    interpret: '讀懂聖經',
+    counsel: '傾訴與分享',
     language: '語言',
-    dailyScripture: '每日經文',
-    dailyScriptureDesc: '每日更新，品味神的話語',
-    todaysVerse: '今日經文',
-    interpretation: '經文解讀',
-    refreshDaily: '每日自動更新',
-    scriptureInterpretation: '經文解讀',
-    scriptureInterpretationDesc: '輸入聖經經文，獲取深入解讀',
-    inputPlaceholder: '請輸入聖經經文，如：約翰福音 3:16',
-    interpretBtn: '解讀經文',
-    interpreting: '解讀中...',
-    scriptureCounsel: '經文解惑',
-    scriptureCounselDesc: '分享您的困惑，神的話語將指引您',
-    counselPlaceholder: '請描述您的煩惱或疑問，如：最近工作壓力很大，不知道如何面對',
-    counselBtn: '尋求解答',
-    seekingCounsel: '尋求解答中...',
-    loading: '載入中...',
-    error: '出錯了',
-    tryAgain: '重試',
-    copySuccess: '複製成功',
+    themeLight: '晨曦暖卷',
+    themeDark: '夜間燭光',
+    toggleTheme: '切換晨曦暖卷或夜間燭光模式',
+    supportNavBtn: '支持微光',
+    supportInlinePrompt: '如果這番話給了你一點安慰，歡迎幫這盞小燈續一點油',
+    supportFooterTitle: '讓這盞微光一直亮著',
+    supportFooterDesc: '本站永久免費、沒有任何廣告，僅憑自願支持分擔伺服器與每日 AI 伴讀介面開銷。',
+    supportFooterBtn: '支持網站運行',
+    supportDialogTitle: '為「微光聖言」續一點油',
+    supportDialogDesc: '這裡沒有任何廣告或付費門檻，純靠同行者們的自願心意維持伺服器、網域與每日 AI 成本，好讓每一個路過疲憊的人都能隨時免費進來歇一歇。',
+    supportDialogVerse: '「各人要隨本心所酌定的，不要作難，不要勉強，因為捐得樂意的人是神所喜愛的。」 — 哥林多後書 9:7',
+    supportDialogGraceNote: '如果現在手頭不寬裕也完全沒關係——把這裡分享給正經歷低谷的朋友，或為我們簡短禱告，同樣是最珍貴的支持。',
+    supportChannelBmcDesc: '透過海外信用卡 / Apple Pay 請我喝杯咖啡',
+    supportChannelKofiDesc: '零平台抽成的輕巧心意支持',
+    supportChannelPaypalDesc: '使用 PayPal 國際安全支持',
+    supportComingSoonTag: '整理中',
+    supportNotConfigured: '站長正在整理該支持連結，可先透過分享或禱告來支持我們。',
+    supportCloseBtn: '先回到閱讀',
+    dailyScripture: '今日寄語',
+    dailyScriptureDesc: '每天一句溫暖的話，陪你走過日常',
+    todaysVerse: '今日寄語',
+    interpretation: '溫暖伴讀',
+    refreshDaily: '每一天，都有新的盼望',
+    anotherVerse: '換一句看看',
+    deepInterpret: '細讀這句經文',
+    createShareCard: '做成精美卡片',
+    scriptureInterpretation: '一起讀懂聖經',
+    scriptureInterpretationDesc: '不管是偶然聽過的一句經文，還是讀不太懂的段落，寫下來，我們用平實溫暖的話陪你慢慢讀懂它',
+    inputPlaceholder: '寫下你想讀的經文或章節，比如：約翰福音 3:16、詩篇 23 篇……',
+    interpretBtn: '一起讀懂它',
+    interpreting: '正在為你細細品讀...',
+    interpretFocusNotice: '這裡是一處安靜讀經的小角落，我們只聊聖經裡的話語與故事，把片刻時光留給內心吧。',
+    quickVersesLabel: '不知道讀哪句？先挑一句經典看看',
+    scriptureCounsel: '傾訴心事與分享溫暖',
+    scriptureCounselDesc: '心裡累了可以寫下來在聖經裡找安慰，想向親友溫和地分享信仰或準備輕鬆讀經提綱也歡迎聊聊',
+    counselPlaceholder: '最近有委屈、焦慮、拿不定主意的事，或者想把信仰裡的平安自然地分享給家人朋友？放心寫下來，我們一起在聖經裡找亮光……',
+    counselBtn: '寫好了，聽聽回信',
+    seekingCounsel: '正在認真聽你傾訴，為你尋找亮光...',
+    counselFocusNotice: '這裡是一間陪你讀經、聊心事、聊信仰分享的安靜小屋，願你在這裡放慢腳步、心裡輕省一點。',
+    quickTopicsLabel: '也可以點下面的一句話，作為聊天的開始',
+    divineGuidance: '給你的溫暖回信',
+    yourQuestion: '你剛剛寫下的話',
+    yourVerse: '正在一起讀的經文',
+    guardrailNoticeTitle: '輕輕和你說一聲',
+    demoModeNotice: '目前正在展示精選離線伴讀示範；在本地配置好 GEMINI_API_KEY 或 OPENAI_API_KEY 後，就能隨時與你即時對話啦。',
+    loading: '稍候片刻...',
+    error: '網路開了一點小差，稍等一下再試試看吧',
+    tryAgain: '再試一次',
+    copyText: '複製文字',
+    copySuccess: '已幫你複製好啦',
     share: '分享',
-    footerText: '願神的話語照亮您的道路',
-    footerVerse: '"你的話是我腳前的燈，是我路上的光" — 詩篇 119:105',
+    shareCardTitle: '製作一份溫暖書籤',
+    shareCardDesc: '把這句打動你的話做成精緻卡片，存在手機裡提醒自己，或送給牽掛的人',
+    cardThemeMorning: '晨曦暖紙',
+    cardThemeSanctuary: '燭光夜藍',
+    downloadCard: '保存這份卡片',
+    downloadingCard: '正在為你繪製...',
+    exploreHeading: '累了的時候，進來坐一會兒',
+    exploreSubheading: '無論你是否讀過聖經，這裡都歡迎你用最自在的方式，遇見一份安靜的力量',
+    scriptureQuoteBannerLabel: '送給你的一句話',
+    footerText: '生活難免有風雨，願這裡的一句經文、一段陪伴，能給你一點安慰與亮光',
+    footerVerse: '「你的話是我腳前的燈，是我路上的光。」 — 詩篇 119:105',
+    footerColophon: '願平安與盼望常伴你左右 · 微光聖言',
     features: {
       daily: {
-        title: '每日經文',
-        desc: '每天為您精選一段聖經經文，配合深度解讀，幫助您靈命成長。'
+        title: '今日寄語',
+        desc: '每天挑一句溫柔有力的聖經短句陪你開啟一天，不長、不累，剛好暖心。',
       },
       interpret: {
-        title: '經文解讀',
-        desc: '無論您想深入理解哪段經文，AI都能為您提供詳盡的屬靈洞見。'
+        title: '一起讀懂聖經',
+        desc: '不掉書袋、不說難懂的術語，把古老經文背後的故事與溫度，講給今天的你聽。',
       },
       counsel: {
-        title: '經文解惑',
-        desc: '將您的困惑帶到神面前，讓祂的話語成為您生活的指引。'
-      }
-    }
+        title: '說說心裡話 · 分享溫暖',
+        desc: '心裡堵著難受時來這裡聊聊，讓聖經接住你的疲憊；也可以一起準備給親友的溫暖分享。',
+      },
+    },
   },
   en: {
-    siteName: 'Bible Interpretation',
+    siteName: 'Light of the Word',
+    siteTaglineShort: 'Peace be with you',
+    siteSubtitle: 'Rest a moment · Find gentle light and comfort in timeless Scripture',
     home: 'Home',
-    interpret: 'Interpretation',
-    counsel: 'Counsel',
+    interpret: 'Read Together',
+    counsel: 'Talk & Share',
     language: 'Language',
-    dailyScripture: 'Daily Scripture',
-    dailyScriptureDesc: 'Fresh verses every day, savor the word of God',
-    todaysVerse: "Today's Verse",
-    interpretation: 'Interpretation',
-    refreshDaily: 'Updates daily',
-    scriptureInterpretation: 'Scripture Interpretation',
-    scriptureInterpretationDesc: 'Enter Bible verses for deep interpretation',
-    inputPlaceholder: 'Enter Bible verse, e.g., John 3:16',
-    interpretBtn: 'Interpret',
-    interpreting: 'Interpreting...',
-    scriptureCounsel: 'Scripture Counsel',
-    scriptureCounselDesc: "Share your troubles, God's word will guide you",
-    counselPlaceholder: 'Describe your worries, e.g., Work pressure is overwhelming...',
-    counselBtn: 'Seek Answer',
-    seekingCounsel: 'Seeking...',
-    loading: 'Loading...',
-    error: 'Error occurred',
+    themeLight: 'Morning Light',
+    themeDark: 'Candlelight',
+    toggleTheme: 'Switch between Morning Light and Candlelight themes',
+    supportNavBtn: 'Support',
+    supportInlinePrompt: 'If these words brought a little warmth, help keep this small lamp lit',
+    supportFooterTitle: 'Keep This Quiet Lamp Lit',
+    supportFooterDesc: 'Always free and ad-free—sustained purely by voluntary gifts covering server & daily AI costs.',
+    supportFooterBtn: 'Support This Site',
+    supportDialogTitle: 'Keep Light of the Word Lit',
+    supportDialogDesc: 'There are no ads or paywalls here. Voluntary kindness alone helps cover hosting, domain, and daily AI reading costs so anyone carrying a heavy day can walk in freely.',
+    supportDialogVerse: '"Each of you should give what you have decided in your heart to give, not reluctantly or under compulsion, for God loves a cheerful giver." — 2 Corinthians 9:7',
+    supportDialogGraceNote: 'If things are tight right now, please don’t worry at all—sharing this sanctuary with a friend or saying a quick prayer for us is just as precious.',
+    supportChannelBmcDesc: 'Quick support via card or Apple Pay',
+    supportChannelKofiDesc: 'Zero-fee creator support',
+    supportChannelPaypalDesc: 'Secure global support via PayPal',
+    supportComingSoonTag: 'Coming soon',
+    supportNotConfigured: 'This link is still being prepared—sharing the site or praying for us means so much.',
+    supportCloseBtn: 'Back to Reading',
+    dailyScripture: 'Daily Note',
+    dailyScriptureDesc: 'A gentle word of hope to walk with you today',
+    todaysVerse: 'Today’s Word for You',
+    interpretation: 'Warm Companion Note',
+    refreshDaily: 'Fresh hope for a new day',
+    anotherVerse: 'Read Another',
+    deepInterpret: 'Read This Closer',
+    createShareCard: 'Make a Keepsake Card',
+    scriptureInterpretation: 'Read the Bible Together',
+    scriptureInterpretationDesc: 'Whether it is a verse you overheard once or a chapter that feels hard to grasp, bring it here and let’s read it in plain, warm words',
+    inputPlaceholder: 'Type a verse or chapter you’d like to read, e.g., John 3:16 or Psalm 23...',
+    interpretBtn: 'Read Together',
+    interpreting: 'Reading slowly with you...',
+    interpretFocusNotice: 'This is a quiet little corner just for reading Scripture and hearing its stories—let’s keep this moment for your heart.',
+    quickVersesLabel: 'Not sure where to start? Try one of these comforting passages',
+    scriptureCounsel: 'Share What’s on Your Heart',
+    scriptureCounselDesc: 'Write freely when life feels heavy for gentle biblical comfort, or ask how to share faith naturally with people you love',
+    counselPlaceholder: 'Carrying stress, hurt, or a tough choice—or wondering how to share faith warmly with family or friends? Write freely, and let’s find light in Scripture together...',
+    counselBtn: 'Send & Read Reply',
+    seekingCounsel: 'Listening carefully and gathering words of comfort...',
+    counselFocusNotice: 'This quiet room is here for reading the Bible, talking through life’s burdens, and sharing faith gently. Take a breath and stay a while.',
+    quickTopicsLabel: 'Or tap a gentle starter below to begin',
+    divineGuidance: 'A Warm Note for You',
+    yourQuestion: 'What you shared',
+    yourVerse: 'Reading together',
+    guardrailNoticeTitle: 'A Friendly Note',
+    demoModeNotice: 'Showing a warm offline companion sample for now. Add GEMINI_API_KEY or OPENAI_API_KEY anytime to enjoy live conversations.',
+    loading: 'Just a moment...',
+    error: 'The connection flickered for a moment—please try once more.',
     tryAgain: 'Try Again',
-    copySuccess: 'Copied',
+    copyText: 'Copy Text',
+    copySuccess: 'Copied for you',
     share: 'Share',
-    footerText: 'May the word of God light your path',
-    footerVerse: '"Your word is a lamp for my feet, a light on my path" — Psalm 119:105',
+    shareCardTitle: 'Create a Keepsake Card',
+    shareCardDesc: 'Turn these words into a gentle card to save on your phone or send to someone you care about',
+    cardThemeMorning: 'Morning Paper',
+    cardThemeSanctuary: 'Candlelit Navy',
+    downloadCard: 'Save Image Card',
+    downloadingCard: 'Crafting your card...',
+    exploreHeading: 'Whenever life feels heavy, come sit a while',
+    exploreSubheading: 'Whether you have read the Bible for years or are opening it for the very first time, you are warmly welcome here',
+    scriptureQuoteBannerLabel: 'A Word to Carry With You',
+    footerText: 'Life has its storms—may a single verse and a little kindness here bring warmth to your day',
+    footerVerse: '"Your word is a lamp for my feet, a light on my path." — Psalm 119:105',
+    footerColophon: 'May peace and hope stay close to you · Light of the Word',
     features: {
       daily: {
-        title: 'Daily Scripture',
-        desc: 'Carefully selected Bible verses with deep interpretation to grow your spirit daily.'
+        title: 'Today’s Word',
+        desc: 'One short, comforting verse each morning to steady your heart before a busy day.',
       },
       interpret: {
-        title: 'Scripture Interpretation',
-        desc: 'Whatever verse you want to understand, AI provides detailed spiritual insights.'
+        title: 'Read the Bible Together',
+        desc: 'No heavy jargon—just clear, warm explanations that bring ancient verses close to real life.',
       },
       counsel: {
-        title: 'Scripture Counsel',
-        desc: 'Bring your troubles to God and let His word guide your life.'
-      }
-    }
+        title: 'Talk Through Life · Share Hope',
+        desc: 'Pour out everyday worries for gentle biblical comfort, or plan natural faith conversations with loved ones.',
+      },
+    },
   },
   ja: {
-    siteName: '聖書解説',
+    siteName: '微光聖言',
+    siteTaglineShort: 'あなたに平安を',
+    siteSubtitle: '疲れたときにひと休み · 古い御言葉の中に、やさしい光と慰めを',
     home: 'ホーム',
-    interpret: '解釈',
-    counsel: '相談',
+    interpret: '聖書を読む',
+    counsel: '相談・分かち合い',
     language: '言語',
-    dailyScripture: '今日の聖句',
-    dailyScriptureDesc: '毎日更新、神の言葉をお楽しみください',
-    todaysVerse: '今日の御言葉',
-    interpretation: '解釈',
-    refreshDaily: '毎日更新',
-    scriptureInterpretation: '聖書解釈',
-    scriptureInterpretationDesc: '聖書の箇所を入力して詳しい解釈を受けます',
-    inputPlaceholder: '聖書の箇所を入力、例：ヨハネによる福音書 3:16',
-    interpretBtn: '解釈する',
-    interpreting: '解釈中...',
-    scriptureCounsel: '聖書による相談',
-    scriptureCounselDesc: 'お困りのことをお聞かせください、神の言葉が導くでしょう',
-    counselPlaceholder: 'お困りのことをお聞かせください、例：仕事のストレスが大きい...',
-    counselBtn: '答えを求める',
-    seekingCounsel: '答えを検索中...',
-    loading: '読み込み中...',
-    error: 'エラーが発生しました',
-    tryAgain: '再試行',
+    themeLight: '朝のぬくもり',
+    themeDark: '夜のともしび',
+    toggleTheme: '朝のぬくもりモードと夜のともしびモードを切り替え',
+    supportNavBtn: 'ともしびを支える',
+    supportInlinePrompt: 'この言葉が少しでも心の支えになったら、小さな灯りに油を注ぐ応援を',
+    supportFooterTitle: 'この小さな灯りを絶やさずに',
+    supportFooterDesc: '本サイトは完全無料・広告なし。サーバー代とAI利用料は皆さまの温かいご支援だけで支えられています。',
+    supportFooterBtn: '運営を応援する',
+    supportDialogTitle: '「微光聖言」の小さな灯りを支える',
+    supportDialogDesc: '広告も有料会員も設けず、疲れたときに誰もが無料で立ち寄れる場所であり続けるため、サーバー・ドメイン・AIの維持費を皆さまの自由なご厚意で支えていただいています。',
+    supportDialogVerse: '「各自、不承不承ではなく、強制されてでもなく、こうしようと心に決めたとおりにしなさい。神は喜んで与える人を愛してくださいます。」 — Ⅱコリント 9:7',
+    supportDialogGraceNote: '今すぐのご支援が難しくてもお気になさらないでくださいね。必要な方へシェアしたり、そっと祈りに覚えてくださることが何よりの支えです。',
+    supportChannelBmcDesc: 'クレジットカード・Apple Pay でコーヒー1杯分の応援',
+    supportChannelKofiDesc: '手数料なしで気持ちを届ける',
+    supportChannelPaypalDesc: 'PayPal で安心の国際サポート',
+    supportComingSoonTag: '準備中',
+    supportNotConfigured: 'リンクを準備中です。よろしければシェアや祈りで応援していただけると嬉しいです。',
+    supportCloseBtn: '読書に戻る',
+    dailyScripture: '今日のことば',
+    dailyScriptureDesc: '毎日ひとこと、心に寄り添う温かい言葉',
+    todaysVerse: 'あなたへの今日の言葉',
+    interpretation: 'やさしい伴走メモ',
+    refreshDaily: '新しい朝に、新しい希望を',
+    anotherVerse: '別の言葉を見る',
+    deepInterpret: 'もう少し深く読む',
+    createShareCard: 'カードにする',
+    scriptureInterpretation: '聖書をいっしょに読む',
+    scriptureInterpretationDesc: 'ふと耳にした言葉でも、少し難しく感じる箇所でも大丈夫。わかりやすい言葉でいっしょに味わってみましょう',
+    inputPlaceholder: '読んでみたい箇所や言葉をどうぞ（例：ヨハネ 3:16、詩編 23編）',
+    interpretBtn: 'いっしょに読む',
+    interpreting: '心を込めて読み解いています...',
+    interpretFocusNotice: 'ここは静かに聖書の言葉と向き合うための小さな場所です。ほんのひととき、心を休めていってください。',
+    quickVersesLabel: '迷ったときは、まずこちらの言葉からどうぞ',
+    scriptureCounsel: '心の声と温かな分かち合い',
+    scriptureCounselDesc: 'つらい気持ちを打ち明けて聖書の慰めを受け取ることも、家族や友人へ温かく信仰を伝える相談もそのまま書けます',
+    counselPlaceholder: '不安や疲れ、迷っていること、あるいは家族や友人に温かく信仰を分かち合うヒントなど、そのまま書いてみてください……',
+    counselBtn: 'お返事を読んでみる',
+    seekingCounsel: 'あなたの思いに寄り添いながら言葉を探しています...',
+    counselFocusNotice: 'ここは聖書を読み、人生の悩みを話し、希望を分かち合うための静かなお部屋です。どうぞ深呼吸して過ごしてください。',
+    quickTopicsLabel: '下の言葉をクリックして話し始めることもできます',
+    divineGuidance: 'あなたへの温かな返事',
+    yourQuestion: '書いてくださった思い',
+    yourVerse: 'いっしょに読んでいる箇所',
+    guardrailNoticeTitle: 'そっとお伝えしたいこと',
+    demoModeNotice: '現在はオフラインの温かいサンプルを表示しています。GEMINI_API_KEY または OPENAI_API_KEY を設定すると、いつでもリアルタイムで対話できます。',
+    loading: '少々お待ちください...',
+    error: '少し接続が途切れたようです。もう一度試してみてくださいね。',
+    tryAgain: 'もう一度試す',
+    copyText: '文章をコピー',
     copySuccess: 'コピーしました',
     share: '共有',
-    footerText: '神の言葉があなたの道，照らされますように',
-    footerVerse: '"あなたの言葉は私の足の灯、野照らす光です" — 詩編 119:105',
+    shareCardTitle: 'やさしいしおりカード',
+    shareCardDesc: '心に残った言葉を美しいカードにして保存したり、大切な方へ送ったりできます',
+    cardThemeMorning: '朝の和紙風',
+    cardThemeSanctuary: '夜のともしび',
+    downloadCard: 'カードを保存',
+    downloadingCard: '作成しています...',
+    exploreHeading: '少し疲れた日、立ち寄れる場所',
+    exploreSubheading: '聖書を初めて開く方も、長く歩んできた方も、そのままの心で静かな光に出会えますように',
+    scriptureQuoteBannerLabel: 'あなたへ贈る言葉',
+    footerText: 'どんな日にも、ここの一つの言葉があなたの心にそっと灯りをともせますように',
+    footerVerse: '「あなたのみ言葉は、わたしの足のともしび、わたしの道の光です。」 — 詩編 119:105',
+    footerColophon: 'あなたの歩みに平安と希望がありますように · 微光聖言',
     features: {
       daily: {
-        title: '今日の聖句',
-        desc: '毎日厳選された聖書の箇所と深い解釈で、あなたの霊的な成長を助けます。'
+        title: '今日のことば',
+        desc: '忙しい一日のはじまりに、心をそっとほぐしてくれる短い御言葉をお届けします。',
       },
       interpret: {
-        title: '聖書解釈',
-        desc: 'どんな聖書の箇所でも、AIが詳細な霊的な洞察を提供します。'
+        title: '聖書をいっしょに読む',
+        desc: '難しい専門用語を使わず、古い言葉に込められた優しさと意味をわかりやすく紐解きます。',
       },
       counsel: {
-        title: '聖書による相談',
-        desc: 'お困りのことを神様に届け、その言葉が人生の導きとなりますように。'
-      }
-    }
+        title: '心を打ち明ける · 温もりを伝える',
+        desc: '日々の苦しさを聖書の言葉で受け止めたり、大切な人へ自然に希望を伝えるお手伝いをします。',
+      },
+    },
   },
   ko: {
-    siteName: '성경 해석',
+    siteName: '작은 빛의 말씀',
+    siteTaglineShort: '당신에게 평안을',
+    siteSubtitle: '지칠 때 잠시 쉬어가세요 · 오래된 말씀 속에서 따뜻한 빛과 위로를',
     home: '홈',
-    interpret: '해석',
-    counsel: '상담',
+    interpret: '말씀 읽기',
+    counsel: '마음 나누기',
     language: '언어',
-    dailyScripture: '오늘의 성경',
-    dailyScriptureDesc: '매일 갱신, 하나님의 말씀을 맛보세요',
-    todaysVerse: '오늘의 말씀',
-    interpretation: '해석',
-    refreshDaily: '매일 갱신',
-    scriptureInterpretation: '성경 해석',
-    scriptureInterpretationDesc: '성경 구절을 입력하시면 자세한 해석을 드립니다',
-    inputPlaceholder: '성경 구절을 입력하세요, 예: 요한복음 3:16',
-    interpretBtn: '해석하기',
-    interpreting: '해석 중...',
-    scriptureCounsel: '성경 상담',
-    scriptureCounselDesc: '당신의 어려움을 나누면 하나님의 말씀이 인도해 주실 것입니다',
-    counselPlaceholder: '어려움이나 질문을 입력하세요, 예: 직장에서的压力이 커서...',
-    counselBtn: '답변 구하기',
-    seekingCounsel: '답변 찾는 중...',
-    loading: '로딩 중...',
-    error: '오류가 발생했습니다',
-    tryAgain: '다시 시도',
-    copySuccess: '복사됨',
+    themeLight: '아침의 온기',
+    themeDark: '밤의 촛불',
+    toggleTheme: '아침의 온기 테마와 밤의 촛불 테마 전환',
+    supportNavBtn: '작은 빛 응원',
+    supportInlinePrompt: '이 글이 작은 위로가 되었다면, 이 등불이 계속 켜지도록 힘을 보태 주세요',
+    supportFooterTitle: '이 작은 등불을 함께 지켜 주세요',
+    supportFooterDesc: '이곳은 광고 없이 무료로 운영되며, 자발적인 후원으로 서버와 매일의 AI 운영비를 감당합니다.',
+    supportFooterBtn: '사이트 응원하기',
+    supportDialogTitle: '「작은 빛의 말씀」을 함께 밝혀 주세요',
+    supportDialogDesc: '광고나 유료 장벽 없이 누구나 지친 날 편히 쉬어갈 수 있도록, 서버와 도메인·매일의 AI 비용을 오직 동행자들의 자발적인 마음으로 이어가고 있습니다.',
+    supportDialogVerse: '"각각 그 마음에 정한 대로 할 것이요 인색함으로나 억지로 하지 말지니 하나님은 즐겨 내는 자를 사랑하시느니라." — 고린도후서 9:7',
+    supportDialogGraceNote: '지금 여유가 없으셔도 전혀 괜찮아요. 힘든 친구에게 이곳을 전해 주시거나 짧게 기도해 주시는 것만으로도 큰 힘이 됩니다.',
+    supportChannelBmcDesc: '해외 카드 / Apple Pay로 따뜻한 커피 한 잔 응원',
+    supportChannelKofiDesc: '수수료 부담 없는 가벼운 후원',
+    supportChannelPaypalDesc: 'PayPal로 안전하게 응원하기',
+    supportComingSoonTag: '준비 중',
+    supportNotConfigured: '후원 링크를 정리 중이에요. 먼저 공유나 기도로 마음을 보태 주시면 감사하겠습니다.',
+    supportCloseBtn: '말씀으로 돌아가기',
+    dailyScripture: '오늘의 안부',
+    dailyScriptureDesc: '하루를 다독여 주는 따뜻한 한 구절',
+    todaysVerse: '오늘 당신께 전하는 말씀',
+    interpretation: '따뜻한 동행 노트',
+    refreshDaily: '매일 새로운 소망과 함께',
+    anotherVerse: '다른 구절 보기',
+    deepInterpret: '조금 더 깊이 읽기',
+    createShareCard: '예쁜 카드 만들기',
+    scriptureInterpretation: '성경 함께 천천히 읽기',
+    scriptureInterpretationDesc: '우연히 들었던 구절이든 어렵게 느껴졌던 본문이든 괜찮아요. 쉽고 따뜻한 말로 함께 풀어 읽어 봐요',
+    inputPlaceholder: '읽고 싶은 말씀이나 장절을 적어 주세요 (예: 요한복음 3:16, 시편 23편)',
+    interpretBtn: '함께 읽어 보기',
+    interpreting: '정성껏 말씀을 살피고 있어요...',
+    interpretFocusNotice: '이곳은 조용히 성경 이야기를 나누는 작은 공간이에요. 잠시 바쁜 마음을 내려놓고 말씀과 머물러 보세요.',
+    quickVersesLabel: '어디서부터 읽을지 망설여진다면, 이 말씀부터 열어 보세요',
+    scriptureCounsel: '마음 털어놓기와 따뜻한 나눔',
+    scriptureCounselDesc: '삶이 버거울 때 편히 속마음을 털어놓고 위로를 얻거나, 소중한 이에게 신앙의 평안을 자연스럽게 전할 방법도 함께 찾아보세요',
+    counselPlaceholder: '요즘 속상하거나 막막한 일, 혹은 가족이나 친구에게 신앙의 평안을 따뜻하게 나누고 싶은 마음이 있다면 편히 적어 주세요……',
+    counselBtn: '따뜻한 답장 받아보기',
+    seekingCounsel: '당신의 마음을 가만히 들으며 빛을 찾고 있어요...',
+    counselFocusNotice: '성경을 읽고, 삶의 고민을 나누고, 소망을 전하는 고요한 쉼터입니다. 여기서는 조금 천천히 숨을 골라도 괜찮아요.',
+    quickTopicsLabel: '아래 문장을 눌러 가볍게 대화를 시작해 보세요',
+    divineGuidance: '당신에게 보내는 따뜻한 답장',
+    yourQuestion: '나누어 주신 이야기',
+    yourVerse: '함께 읽는 말씀',
+    guardrailNoticeTitle: '다정하게 안내해 드려요',
+    demoModeNotice: '현재는 엄선된 오프라인 동행 예시를 보여드리고 있어요. GEMINI_API_KEY 또는 OPENAI_API_KEY를 연결하면 언제든 실시간으로 대화할 수 있습니다.',
+    loading: '잠시만 기다려 주세요...',
+    error: '연결이 잠시 흔들렸어요. 조금 뒤에 다시 시도해 주세요.',
+    tryAgain: '다시 시도하기',
+    copyText: '글 복사하기',
+    copySuccess: '복사해 두었어요',
     share: '공유',
-    footerText: '하나님의 말씀이 당신의 길을 비추시길',
-    footerVerse: '"주의 말씀은 내 발의 등이요 내 길의 빛이니이다" — 시편 119:105',
+    shareCardTitle: '따뜻한 말씀 책갈피',
+    shareCardDesc: '마음에 닿은 말씀을 고운 카드로 저장해 두거나, 생각나는 소중한 분께 전해 보세요',
+    cardThemeMorning: '아침의 온기',
+    cardThemeSanctuary: '밤의 촛불',
+    downloadCard: '카드 이미지 저장',
+    downloadingCard: '정성껏 그리는 중...',
+    exploreHeading: '마음이 무거운 날, 잠시 들어와 쉬어가세요',
+    exploreSubheading: '성경을 처음 열어 보는 분도, 오래 걸어온 분도 편한 마음으로 고요한 위로를 만나시길 바랍니다',
+    scriptureQuoteBannerLabel: '당신께 건네는 한 문장',
+    footerText: '삶에 크고 작은 바람이 불 때마다, 이곳의 한 구절과 온기가 작은 등불이 되어 드리길 바랍니다',
+    footerVerse: '"주의 말씀은 내 발에 등이요 내 길에 빛이니이다." — 시편 119:105',
+    footerColophon: '평안과 소망이 늘 곁에 머물기를 · 작은 빛의 말씀',
     features: {
       daily: {
-        title: '오늘의 성경',
-        desc: '매일 엄선된 성경 구절과 깊은 해석으로 당신의 영적 성장을 돕습니다.'
+        title: '오늘의 안부',
+        desc: '분주한 하루를 시작하기 전, 마음을 조용히 어루만져 주는 짧은 성경 구절을 전합니다.',
       },
       interpret: {
-        title: '성경 해석',
-        desc: '어떤 구절이든 AI가 상세한 영적 통찰을 제공합니다.'
+        title: '성경 함께 읽기',
+        desc: '어려운 용어 대신 쉽고 다정한 언어로 오래된 말씀 속 이야기와 온기를 풀어 드립니다.',
       },
       counsel: {
-        title: '성경 상담',
-        desc: '당신의 어려움을 하나님 앞에 가져가고 그분의 말씀으로 인생을 인도받으세요.'
-      }
-    }
-  }
+        title: '마음 나누기 · 따뜻함 전하기',
+        desc: '지친 마음을 말씀 앞에 편히 내려놓고, 주변 사람들과 복음의 기쁨을 나누는 법도 함께 고민해요.',
+      },
+    },
+  },
 };

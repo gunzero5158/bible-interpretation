@@ -2,7 +2,7 @@
 
 import { createContext, useContext, ReactNode } from 'react';
 import { useI18n } from './useI18n';
-import { Language } from './i18n';
+import type { Language } from '@/lib/i18n';
 
 interface I18nContextType {
   language: Language;
@@ -16,7 +16,7 @@ const I18nContext = createContext<I18nContextType | null>(null);
 
 export function I18nProvider({ children }: { children: ReactNode }) {
   const i18n = useI18n();
-  
+
   return (
     <I18nContext.Provider value={i18n}>
       {children}

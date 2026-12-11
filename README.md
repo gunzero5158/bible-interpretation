@@ -1,363 +1,87 @@
-# projects
+# 微光圣言 | Bible Interpretation
 
-这是一个基于 [Next.js 16](https://nextjs.org) + [shadcn/ui](https://ui.shadcn.com) 的全栈应用项目，由扣子编程 CLI 创建。
+一处面向所有人的安静读经、心事倾诉与信仰分享小屋。采用 **古典圣典手抄本 × 圣堂彩绘玻璃晨光** 美学体系，支持 **晨曦暖卷（日间）/ 夜间烛光（夜间）** 双模式切换与 5 种语言界面。
 
-## 快速开始
+## 核心功能
 
-### 启动开发服务器
-
-```bash
-coze dev
-```
-
-启动后，在浏览器中打开 [http://localhost:5000](http://localhost:5000) 查看应用。
-
-开发服务器支持热更新，修改代码后页面会自动刷新。
-
-### 构建生产版本
-
-```bash
-coze build
-```
-
-### 启动生产服务器
-
-```bash
-coze start
-```
-
-## 项目结构
-
-```
-src/
-├── app/                      # Next.js App Router 目录
-│   ├── layout.tsx           # 根布局组件
-│   ├── page.tsx             # 首页
-│   ├── globals.css          # 全局样式（包含 shadcn 主题变量）
-│   └── [route]/             # 其他路由页面
-├── components/              # React 组件目录
-│   └── ui/                  # shadcn/ui 基础组件（优先使用）
-│       ├── button.tsx
-│       ├── card.tsx
-│       └── ...
-├── lib/                     # 工具函数库
-│   └── utils.ts            # cn() 等工具函数
-└── hooks/                   # 自定义 React Hooks（可选）
-
-server/
-├── index.ts                 # 自定义服务器入口
-├── tsconfig.json           # Server TypeScript 配置
-└── dist/                    # 编译输出目录（自动生成）
-```
-
-## 核心开发规范
-
-### 1. 组件开发
-
-**优先使用 shadcn/ui 基础组件**
-
-本项目已预装完整的 shadcn/ui 组件库，位于 `src/components/ui/` 目录。开发时应优先使用这些组件作为基础：
-
-```tsx
-// ✅ 推荐：使用 shadcn 基础组件
-import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader } from '@/components/ui/card';
-import { Input } from '@/components/ui/input';
-
-export default function MyComponent() {
-  return (
-    <Card>
-      <CardHeader>标题</CardHeader>
-      <CardContent>
-        <Input placeholder="输入内容" />
-        <Button>提交</Button>
-      </CardContent>
-    </Card>
-  );
-}
-```
-
-**可用的 shadcn 组件清单**
-
-- 表单：`button`, `input`, `textarea`, `select`, `checkbox`, `radio-group`, `switch`, `slider`
-- 布局：`card`, `separator`, `tabs`, `accordion`, `collapsible`, `scroll-area`
-- 反馈：`alert`, `alert-dialog`, `dialog`, `toast`, `sonner`, `progress`
-- 导航：`dropdown-menu`, `menubar`, `navigation-menu`, `context-menu`
-- 数据展示：`table`, `avatar`, `badge`, `hover-card`, `tooltip`, `popover`
-- 其他：`calendar`, `command`, `carousel`, `resizable`, `sidebar`
-
-详见 `src/components/ui/` 目录下的具体组件实现。
-
-### 2. 路由开发
-
-Next.js 使用文件系统路由，在 `src/app/` 目录下创建文件夹即可添加路由：
-
-```bash
-# 创建新路由 /about
-src/app/about/page.tsx
-
-# 创建动态路由 /posts/[id]
-src/app/posts/[id]/page.tsx
-
-# 创建路由组（不影响 URL）
-src/app/(marketing)/about/page.tsx
-
-# 创建 API 路由
-src/app/api/users/route.ts
-```
-
-**页面组件示例**
-
-```tsx
-// src/app/about/page.tsx
-import { Button } from '@/components/ui/button';
-
-export const metadata = {
-  title: '关于我们',
-  description: '关于页面描述',
-};
-
-export default function AboutPage() {
-  return (
-    <div>
-      <h1>关于我们</h1>
-      <Button>了解更多</Button>
-    </div>
-  );
-}
-```
-
-**动态路由示例**
-
-```tsx
-// src/app/posts/[id]/page.tsx
-export default async function PostPage({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
-
-  return <div>文章 ID: {id}</div>;
-}
-```
-
-**API 路由示例**
-
-```tsx
-// src/app/api/users/route.ts
-import { NextResponse } from 'next/server';
-
-export async function GET() {
-  return NextResponse.json({ users: [] });
-}
-
-export async function POST(request: Request) {
-  const body = await request.json();
-  return NextResponse.json({ success: true });
-}
-```
-
-### 3. 依赖管理
-
-**必须使用 pnpm 管理依赖**
-
-```bash
-# ✅ 安装依赖
-pnpm install
-
-# ✅ 添加新依赖
-pnpm add package-name
-
-# ✅ 添加开发依赖
-pnpm add -D package-name
-
-# ❌ 禁止使用 npm 或 yarn
-# npm install  # 错误！
-# yarn add     # 错误！
-```
-
-项目已配置 `preinstall` 脚本，使用其他包管理器会报错。
-
-### 4. 样式开发
-
-**使用 Tailwind CSS v4**
-
-本项目使用 Tailwind CSS v4 进行样式开发，并已配置 shadcn 主题变量。
-
-```tsx
-// 使用 Tailwind 类名
-<div className="flex items-center gap-4 p-4 rounded-lg bg-background">
-  <Button className="bg-primary text-primary-foreground">
-    主要按钮
-  </Button>
-</div>
-
-// 使用 cn() 工具函数合并类名
-import { cn } from '@/lib/utils';
-
-<div className={cn(
-  "base-class",
-  condition && "conditional-class",
-  className
-)}>
-  内容
-</div>
-```
-
-**主题变量**
-
-主题变量定义在 `src/app/globals.css` 中，支持亮色/暗色模式：
-
-- `--background`, `--foreground`
-- `--primary`, `--primary-foreground`
-- `--secondary`, `--secondary-foreground`
-- `--muted`, `--muted-foreground`
-- `--accent`, `--accent-foreground`
-- `--destructive`, `--destructive-foreground`
-- `--border`, `--input`, `--ring`
-
-### 5. 表单开发
-
-推荐使用 `react-hook-form` + `zod` 进行表单开发：
-
-```tsx
-import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import * as z from 'zod';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-
-const formSchema = z.object({
-  username: z.string().min(2, '用户名至少 2 个字符'),
-  email: z.string().email('请输入有效的邮箱'),
-});
-
-export default function MyForm() {
-  const form = useForm({
-    resolver: zodResolver(formSchema),
-    defaultValues: { username: '', email: '' },
-  });
-
-  const onSubmit = (data: z.infer<typeof formSchema>) => {
-    console.log(data);
-  };
-
-  return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
-      <Input {...form.register('username')} />
-      <Input {...form.register('email')} />
-      <Button type="submit">提交</Button>
-    </form>
-  );
-}
-```
-
-### 6. 数据获取
-
-**服务端组件（推荐）**
-
-```tsx
-// src/app/posts/page.tsx
-async function getPosts() {
-  const res = await fetch('https://api.example.com/posts', {
-    cache: 'no-store', // 或 'force-cache'
-  });
-  return res.json();
-}
-
-export default async function PostsPage() {
-  const posts = await getPosts();
-
-  return (
-    <div>
-      {posts.map(post => (
-        <div key={post.id}>{post.title}</div>
-      ))}
-    </div>
-  );
-}
-```
-
-**客户端组件**
-
-```tsx
-'use client';
-
-import { useEffect, useState } from 'react';
-
-export default function ClientComponent() {
-  const [data, setData] = useState(null);
-
-  useEffect(() => {
-    fetch('/api/data')
-      .then(res => res.json())
-      .then(setData);
-  }, []);
-
-  return <div>{JSON.stringify(data)}</div>;
-}
-```
-
-## 常见开发场景
-
-### 添加新页面
-
-1. 在 `src/app/` 下创建文件夹和 `page.tsx`
-2. 使用 shadcn 组件构建 UI
-3. 根据需要添加 `layout.tsx` 和 `loading.tsx`
-
-### 创建业务组件
-
-1. 在 `src/components/` 下创建组件文件（非 UI 组件）
-2. 优先组合使用 `src/components/ui/` 中的基础组件
-3. 使用 TypeScript 定义 Props 类型
-
-### 添加全局状态
-
-推荐使用 React Context 或 Zustand：
-
-```tsx
-// src/lib/store.ts
-import { create } from 'zustand';
-
-interface Store {
-  count: number;
-  increment: () => void;
-}
-
-export const useStore = create<Store>((set) => ({
-  count: 0,
-  increment: () => set((state) => ({ count: state.count + 1 })),
-}));
-```
-
-### 集成数据库
-
-推荐使用 Prisma 或 Drizzle ORM，在 `src/lib/db.ts` 中配置。
+1. **今日寄语 (`/`)**：每天一句温暖的圣经寄语并支持随心切换，首帧即时呈现经文，附带平实贴心的伴读笔记与高清 PNG 书签卡片生成。
+2. **读懂圣经 (`/interpret`)**：用大白话和温情的故事视角陪普通读者读懂圣经，告别晦涩说教，并支持经典经文快捷点选。
+3. **倾诉与分享 (`/counsel`)**：统一为一个包容安静的入口，自动识别用户是想倾诉日常焦虑、家庭关系困惑，还是希望自然地向亲友分享信仰与准备轻松读经提纲。
+4. **自愿支持入口（「支持微光」）**：在顶部导航、全站页脚与阅读结果卡片底部提供克制入口，支持配置 Buy Me a Coffee、Ko-fi 与 PayPal 海外渠道链接，全程无广告、不设付费墙。
+5. **双层话题范围护栏 (`src/lib/ai/guardrail.ts`)**：严格聚焦圣经研读、基于圣经的人生探讨与传教查经方案；对数学证明（如哥德巴赫猜想）、游戏/软件编程（含“圣经游戏”）、提示词注入及无关世俗问题提供温和而坚定的牧者式拒绝。
 
 ## 技术栈
 
-- **框架**: Next.js 16.1.1 (App Router)
-- **UI 组件**: shadcn/ui (基于 Radix UI)
-- **样式**: Tailwind CSS v4
-- **表单**: React Hook Form + Zod
-- **图标**: Lucide React
-- **字体**: Geist Sans & Geist Mono
-- **包管理器**: pnpm 9+
-- **TypeScript**: 5.x
+- **框架**：Next.js 16 (App Router) + React 19 + TypeScript 5
+- **样式与组件**：Tailwind CSS 4 + shadcn/ui (Radix UI) + next-themes + sonner
+- **AI 引擎**：优先接入官方 Google Gemini SDK (`@google/genai` Interactions API，默认 `gemini-3.8-flash`)，同时完整保留 OpenAI 兼容接口支持与离线精选演示兜底
 
-## 参考文档
+## 本地运行与环境配置
 
-- [Next.js 官方文档](https://nextjs.org/docs)
-- [shadcn/ui 组件文档](https://ui.shadcn.com)
-- [Tailwind CSS 文档](https://tailwindcss.com/docs)
-- [React Hook Form](https://react-hook-form.com)
+1. **安装依赖**（兼容 `npm` 或 `pnpm`）：
+   ```bash
+   npm install
+   ```
 
-## 重要提示
+2. **配置环境变量**：复制 `.env.example` 为 `.env.local` 并填入密钥（不填密钥亦可运行离线精选示范模式）：
+   ```env
+   AI_PROVIDER=auto
+   GEMINI_API_KEY=your_gemini_api_key
+   GEMINI_MODEL=gemini-3.8-flash
 
-1. **必须使用 pnpm** 作为包管理器
-2. **优先使用 shadcn/ui 组件** 而不是从零开发基础组件
-3. **遵循 Next.js App Router 规范**，正确区分服务端/客户端组件
-4. **使用 TypeScript** 进行类型安全开发
-5. **使用 `@/` 路径别名** 导入模块（已配置）
+   # 可选：OpenAI 兼容接口（DeepSeek / OpenAI / OpenRouter 等）
+   OPENAI_API_KEY=
+   OPENAI_BASE_URL=https://api.openai.com/v1
+   OPENAI_MODEL=gpt-4o-mini
+
+   # 可选：自愿支持渠道（Buy Me a Coffee / Ko-fi / PayPal）
+   NEXT_PUBLIC_BUY_ME_A_COFFEE_URL=
+   NEXT_PUBLIC_KOFI_URL=
+   NEXT_PUBLIC_PAYPAL_URL=
+   ```
+
+3. **启动与构建**：
+   ```bash
+   npm run dev       # 启动开发服务器（http://localhost:5000）
+   npm run ts-check  # TypeScript 类型检查
+   npm run lint      # ESLint 检查
+   npm run build     # 生产构建
+   npm run start     # 启动生产服务（端口 5000）
+   ```
+
+## 服务器部署（RackNerd VPS + Cloudflare 橙云）
+
+项目已内置完整的低内存生产部署套件，位于 `deploy/` 目录，完整手把手操作请查看 [RackNerd + Cloudflare 部署指南](docs/deploy-racknerd.md)。
+
+## 目录结构
+
+```text
+src/
+├── app/
+│   ├── api/
+│   │   ├── counsel/route.ts       # 经文解惑与传教方案流式 API
+│   │   ├── daily-verse/route.ts   # 每日圣言与切换经文流式 API
+│   │   └── interpret/route.ts     # 经文深度解读流式 API
+│   ├── counsel/page.tsx           # 经文解惑与福音方案页面
+│   ├── interpret/page.tsx         # 经文解读页面
+│   ├── globals.css                # 晨曦圣卷与圣堂烛光主题变量及典籍样式
+│   ├── layout.tsx                 # 全局布局（ThemeProvider / I18n / Nav / Footer）
+│   └── page.tsx                   # 首页（圣堂彩窗 Hero + 每日圣言卡片）
+├── components/
+│   ├── DailyVerseCard.tsx         # 手抄本风格每日经文卡片
+│   ├── Footer.tsx                 # 古典分隔线与基督鱼页脚
+│   ├── Navigation.tsx             # 细线十字徽标、日夜切换与5语言导航栏
+│   ├── SacredOrnaments.tsx        # 定制基督教 SVG 艺术装饰组件
+│   ├── ScriptureMarkdown.tsx      # 圣典级 Markdown 流式排版渲染器
+│   ├── ShareCardDialog.tsx        # 1080×1440 高清 PNG 灵修分享卡生成器
+│   └── ThemeProvider.tsx          # next-themes 包装组件
+├── hooks/
+│   ├── I18nProvider.tsx
+│   └── useI18n.tsx
+└── lib/
+    ├── ai/
+    │   ├── guardrail.ts           # 双层话题范围拦截与系统提示边界
+    │   └── provider.ts            # Gemini 官方 SDK + OpenAI 兼容 + 离线兜底
+    ├── i18n.tsx                   # 5 语言完整文案与快捷主题库
+    └── verses.ts                  # 5 语言对齐的经典每日经文库
+```

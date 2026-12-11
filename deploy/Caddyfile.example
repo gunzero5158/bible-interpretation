@@ -1,0 +1,22 @@
+# 将 your-domain.com 替换为你的实际域名
+# 如果 Cloudflare SSL/TLS 设为 "Full (Strict)"，推荐提前把 Cloudflare Origin Certificate 放到 /etc/caddy/certs/
+your-domain.com, www.your-domain.com {
+    # 启用 Cloudflare Origin Certificate（推荐 Full Strict 模式）
+    # 如尚未上传证书，可暂时注释下一行并把 Cloudflare SSL 设为 Full
+    tls /etc/caddy/certs/origin.pem /etc/caddy/certs/origin.key
+
+    encode zstd gzip
+
+    header {
+        X-Content-Type-Options "nosniff"
+        X-Frame-Options "SAMEORIGIN"
+        Referrer-Policy "strict-origin-when-cross-origin"
+        -Server
+    }
+
+    reverse_proxy 127.0.0.1:5000 {
+        # Flush immediately so SSE streaming responses render token-by-token
+        flush_interval -1
+        header_up X-Real-IP {http.request.header.CF-Connecting-IP}
+    }
+}

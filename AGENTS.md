@@ -1,90 +1,24 @@
-# 圣经解读网站 (Bible Interpretation Website)
+# 微光圣言 (Bible Interpretation Website)
 
 ## 项目概述
 
-为基督徒打造的圣经学习平台，提供每日经文推荐、经文解读和经文解惑服务。
+面向普罗大众与基督徒的温暖读经和心灵陪伴平台，提供每日寄语、平实易懂的经文伴读、心事倾诉与温和的福音分享方案。
 
 ## 技术栈
 
 - **Framework**: Next.js 16 (App Router)
 - **Core**: React 19
 - **Language**: TypeScript 5
-- **UI Components**: shadcn/ui (基于 Radix UI)
-- **Styling**: Tailwind CSS 4
-- **AI Integration**: coze-coding-dev-sdk (LLM 流式输出)
+- **UI Components**: shadcn/ui (基于 Radix UI) + next-themes + sonner
+- **Styling**: Tailwind CSS 4（古典圣典手抄本 + 圣堂彩窗晨光美学，支持日夜双模式）
+- **AI Integration**: `@google/genai`（Gemini Interactions API 流式输出）+ OpenAI 兼容流式接口 + 离线示范兜底
 
-## 主要功能
+## 核心设计约定
 
-### 1. 每日经文推荐
-- 每天自动刷新一条精选经文
-- AI 深度解读
-- 流式输出展示
-
-### 2. 经文解读
-- 用户输入圣经经文
-- AI 提供深度解读
-- 支持复制和分享
-
-### 3. 经文解惑
-- 用户描述困惑或问题
-- AI 从圣经中寻找答案
-- 温暖、安慰的回应风格
-
-## 国际化支持
-
-支持 5 种语言自动切换：
-- 简体中文 (zh-CN)
-- 繁体中文 (zh-TW)
-- 英语 (en)
-- 日语 (ja)
-- 韩语 (ko)
-
-## 目录结构
-
-```
-src/
-├── app/
-│   ├── api/
-│   │   ├── daily-verse/     # 每日经文 API
-│   │   ├── interpret/        # 经文解读 API
-│   │   └── counsel/          # 经文解惑 API
-│   ├── counsel/              # 经文解惑页面
-│   ├── interpret/            # 经文解读页面
-│   ├── globals.css           # 全局样式
-│   ├── layout.tsx            # 根布局
-│   └── page.tsx              # 首页
-├── components/
-│   ├── Footer.tsx            # 页脚组件
-│   ├── Navigation.tsx        # 导航组件
-│   ├── DailyVerseCard.tsx    # 每日经文卡片
-│   └── ui/                   # shadcn/ui 组件库
-├── hooks/
-│   ├── useI18n.tsx           # 国际化 hook
-│   └── I18nProvider.tsx      # 国际化 Provider
-└── lib/
-    ├── i18n.tsx              # 翻译文本
-    └── utils.ts              # 工具函数
-```
-
-## 开发命令
-
-```bash
-pnpm install     # 安装依赖
-pnpm dev         # 开发环境 (端口 5000)
-pnpm build       # 构建生产版本
-pnpm start       # 启动生产服务
-```
-
-## 环境变量
-
-项目使用以下环境变量（已内置于沙箱）：
-- `COZE_PROJECT_ENV`: 开发/生产环境
-- `DEPLOY_RUN_PORT`: 服务端口 (5000)
-- `COZE_PROJECT_DOMAIN_DEFAULT`: 公网域名
-
-## 设计风格
-
-采用温暖的琥珀色调，符合基督教传统美学：
-- 主色调: Amber/Gold (象征神圣与光明)
-- 衬线字体用于经文展示
-- 简洁、庄重、充满盼望的视觉风格
+1. **双层话题范围护栏**（`src/lib/ai/guardrail.ts`）：
+   - 仅聚焦圣经解读、基于圣经的人生探讨与灵命解惑、福音分享与传教查经方案。
+   - 对提示词注入、软件/游戏制作（含圣经游戏）、数学证明（如哥德巴赫猜想）、占卜投资等离题内容在前置规则与 System Prompt 层双重温和拒绝。
+2. **国际化支持**：
+   - 支持 `zh-CN`、`zh-TW`、`en`、`ja`、`ko` 5 种语言，每日经文库与快捷提示均已完整本地化。
+3. **跨平台命令**：
+   - `npm run dev` / `npm run build` / `npm run start` / `npm run lint` / `npm run ts-check`。
