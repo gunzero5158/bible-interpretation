@@ -4,10 +4,10 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
 import {
-  getDailyVerseIndexByUTCDate,
-  getRandomVerseIndex,
-  getVerseByIndex,
-} from '@/lib/verses';
+  getFeaturedDailyIndexByUTCDate,
+  getFeaturedRandomIndex,
+  getFeaturedVerseByIndex,
+} from '@/lib/verses/featured';
 import { stripMarkdownToPlainText } from '@/lib/markdown';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -28,18 +28,18 @@ import { toast } from 'sonner';
 export function DailyVerseCard() {
   const { t, language } = useTranslation();
   const [verseIndex, setVerseIndex] = useState<number>(() =>
-    getDailyVerseIndexByUTCDate()
+    getFeaturedDailyIndexByUTCDate()
   );
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
 
   const { verse } = useMemo(
-    () => getVerseByIndex(verseIndex, language),
+    () => getFeaturedVerseByIndex(verseIndex, language),
     [verseIndex, language]
   );
 
   const handleAnotherVerse = () => {
-    setVerseIndex((prev) => getRandomVerseIndex(prev));
+    setVerseIndex((prev) => getFeaturedRandomIndex(prev));
   };
 
   const handleCopy = async () => {

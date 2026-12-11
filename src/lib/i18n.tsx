@@ -18,6 +18,10 @@ export interface TranslationStrings {
   versesNext: string;
   versesAskDeeper: string;
   versesEmptySearch: string;
+  versesAllCategory: string;
+  versesPrevPage: string;
+  versesNextPage: string;
+  versesPageInfo: string;
   language: string;
   themeLight: string;
   themeDark: string;
@@ -184,6 +188,10 @@ export const translations: Record<Language, TranslationStrings> = {
     versesNext: '下一篇',
     versesAskDeeper: '结合我的近况深入伴读这句经文',
     versesEmptySearch: '没找到包含这个词的典藏经文，换个关键词或去「读懂圣经」直接输入任意章节吧',
+    versesAllCategory: '全部典藏',
+    versesPrevPage: '上一页',
+    versesNextPage: '下一页',
+    versesPageInfo: '共 {total} 篇 · 第 {page} / {pages} 页',
     language: '语言',
     themeLight: '晨曦暖卷',
     themeDark: '夜间烛光',
@@ -281,6 +289,10 @@ export const translations: Record<Language, TranslationStrings> = {
     versesNext: '下一篇',
     versesAskDeeper: '結合我的近況深入伴讀這句經文',
     versesEmptySearch: '沒找到包含這個詞的典藏經文，換個關鍵字或去「讀懂聖經」直接輸入任意章節吧',
+    versesAllCategory: '全部典藏',
+    versesPrevPage: '上一頁',
+    versesNextPage: '下一頁',
+    versesPageInfo: '共 {total} 篇 · 第 {page} / {pages} 頁',
     language: '語言',
     themeLight: '晨曦暖卷',
     themeDark: '夜間燭光',
@@ -378,6 +390,10 @@ export const translations: Record<Language, TranslationStrings> = {
     versesNext: 'Next',
     versesAskDeeper: 'Explore this verse deeper for my situation',
     versesEmptySearch: 'No curated passage matched that keyword—try another word or ask directly in Read Together.',
+    versesAllCategory: 'All Passages',
+    versesPrevPage: 'Previous',
+    versesNextPage: 'Next',
+    versesPageInfo: '{total} passages · Page {page} of {pages}',
     language: 'Language',
     themeLight: 'Morning Light',
     themeDark: 'Candlelight',
@@ -475,6 +491,10 @@ export const translations: Record<Language, TranslationStrings> = {
     versesNext: '次の言葉',
     versesAskDeeper: '自分の状況に合わせてさらに深く読む',
     versesEmptySearch: '一致する聖句が見つかりませんでした。別の言葉で探すか「聖書を読む」でお尋ねください。',
+    versesAllCategory: 'すべて',
+    versesPrevPage: '前へ',
+    versesNextPage: '次へ',
+    versesPageInfo: '全 {total} 篇 · {page} / {pages} ページ',
     language: '言語',
     themeLight: '朝のぬくもり',
     themeDark: '夜のともしび',
@@ -572,6 +592,10 @@ export const translations: Record<Language, TranslationStrings> = {
     versesNext: '다음 말씀',
     versesAskDeeper: '내 상황에 맞춰 이 구절 더 깊이 읽기',
     versesEmptySearch: '일치하는 구절이 없어요. 다른 검색어를 입력하거나 「말씀 읽기」에서 직접 물어보세요.',
+    versesAllCategory: '전체 보기',
+    versesPrevPage: '이전',
+    versesNextPage: '다음',
+    versesPageInfo: '총 {total}편 · {page} / {pages} 페이지',
     language: '언어',
     themeLight: '아침의 온기',
     themeDark: '밤의 촛불',
