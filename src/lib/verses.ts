@@ -1079,6 +1079,18 @@ export const DAILY_VERSES: LocalizedVerseEntry[] = [
 
 export const DAILY_VERSE_COUNT = DAILY_VERSES.length;
 
+export function getAllVerseIds(): string[] {
+  return DAILY_VERSES.map((entry) => entry.id);
+}
+
+export function getVerseEntryById(
+  id: string
+): { index: number; entry: LocalizedVerseEntry } | null {
+  const index = DAILY_VERSES.findIndex((entry) => entry.id === id);
+  if (index === -1) return null;
+  return { index, entry: DAILY_VERSES[index] };
+}
+
 export function getVerseByIndex(index: number, lang: Language): { index: number; verse: LocalizedVerseView } {
   const safeLang: Language = DAILY_VERSES[0].ref[lang] ? lang : 'zh-CN';
   const normalizedIndex = ((index % DAILY_VERSES.length) + DAILY_VERSES.length) % DAILY_VERSES.length;

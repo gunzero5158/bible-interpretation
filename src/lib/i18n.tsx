@@ -5,8 +5,19 @@ export interface TranslationStrings {
   siteTaglineShort: string;
   siteSubtitle: string;
   home: string;
+  verses: string;
   interpret: string;
   counsel: string;
+  versesTitle: string;
+  versesDesc: string;
+  versesSearchPlaceholder: string;
+  versesInstantNote: string;
+  versesReadMore: string;
+  versesBackToList: string;
+  versesPrev: string;
+  versesNext: string;
+  versesAskDeeper: string;
+  versesEmptySearch: string;
   language: string;
   themeLight: string;
   themeDark: string;
@@ -160,8 +171,19 @@ export const translations: Record<Language, TranslationStrings> = {
     siteTaglineShort: '愿你得着平安',
     siteSubtitle: '累了就坐会儿 · 在古老的经文里，找一点亮光与安慰',
     home: '首页',
+    verses: '经文典藏',
     interpret: '读懂圣经',
     counsel: '倾诉与分享',
+    versesTitle: '经典经文伴读典藏',
+    versesDesc: '精选历代最温暖人心的圣经金句与平实伴读，免等待即刻静心阅读，也可任选一句继续深入聊聊',
+    versesSearchPlaceholder: '搜索经文、书卷名或心情关键词（如：平安、诗篇、力量）...',
+    versesInstantNote: '精选静态伴读 · 零等待即开即读',
+    versesReadMore: '阅读伴读',
+    versesBackToList: '返回全部经文典藏',
+    versesPrev: '上一篇',
+    versesNext: '下一篇',
+    versesAskDeeper: '结合我的近况深入伴读这句经文',
+    versesEmptySearch: '没找到包含这个词的典藏经文，换个关键词或去「读懂圣经」直接输入任意章节吧',
     language: '语言',
     themeLight: '晨曦暖卷',
     themeDark: '夜间烛光',
@@ -246,8 +268,19 @@ export const translations: Record<Language, TranslationStrings> = {
     siteTaglineShort: '願你得著平安',
     siteSubtitle: '累了就坐會兒 · 在古老的經文裡，找一點亮光與安慰',
     home: '首頁',
+    verses: '經文典藏',
     interpret: '讀懂聖經',
     counsel: '傾訴與分享',
+    versesTitle: '經典經文伴讀典藏',
+    versesDesc: '精選歷代最溫暖人心的聖經金句與平實伴讀，免等待即刻靜心閱讀，也可任選一句繼續深入聊聊',
+    versesSearchPlaceholder: '搜尋經文、書卷名或心情關鍵字（如：平安、詩篇、力量）...',
+    versesInstantNote: '精選靜態伴讀 · 零等待即開即讀',
+    versesReadMore: '閱讀伴讀',
+    versesBackToList: '返回全部經文典藏',
+    versesPrev: '上一篇',
+    versesNext: '下一篇',
+    versesAskDeeper: '結合我的近況深入伴讀這句經文',
+    versesEmptySearch: '沒找到包含這個詞的典藏經文，換個關鍵字或去「讀懂聖經」直接輸入任意章節吧',
     language: '語言',
     themeLight: '晨曦暖卷',
     themeDark: '夜間燭光',
@@ -332,8 +365,19 @@ export const translations: Record<Language, TranslationStrings> = {
     siteTaglineShort: 'Peace be with you',
     siteSubtitle: 'Rest a moment · Find gentle light and comfort in timeless Scripture',
     home: 'Home',
+    verses: 'Scripture Library',
     interpret: 'Read Together',
     counsel: 'Talk & Share',
+    versesTitle: 'Curated Scripture Library',
+    versesDesc: 'Timeless comforting Bible passages paired with warm, plain-language companion notes—instant to read anytime',
+    versesSearchPlaceholder: 'Search by verse, book, or theme (e.g., peace, Psalm, strength)...',
+    versesInstantNote: 'Curated companion edition · Instant read',
+    versesReadMore: 'Read Note',
+    versesBackToList: 'Back to Scripture Library',
+    versesPrev: 'Previous',
+    versesNext: 'Next',
+    versesAskDeeper: 'Explore this verse deeper for my situation',
+    versesEmptySearch: 'No curated passage matched that keyword—try another word or ask directly in Read Together.',
     language: 'Language',
     themeLight: 'Morning Light',
     themeDark: 'Candlelight',
@@ -418,8 +462,19 @@ export const translations: Record<Language, TranslationStrings> = {
     siteTaglineShort: 'あなたに平安を',
     siteSubtitle: '疲れたときにひと休み · 古い御言葉の中に、やさしい光と慰めを',
     home: 'ホーム',
+    verses: '聖句ライブラリー',
     interpret: '聖書を読む',
     counsel: '相談・分かち合い',
+    versesTitle: '心のよりどころとなる聖句集',
+    versesDesc: '時代を超えて愛される聖書の言葉とやさしい伴走メモをまとめました。待ち時間なく静かに味わえます',
+    versesSearchPlaceholder: '聖句・書名・テーマで検索（例：平安、詩編、力）...',
+    versesInstantNote: '厳選コラム · すぐに静かに読めます',
+    versesReadMore: '解説を読む',
+    versesBackToList: '聖句ライブラリーに戻る',
+    versesPrev: '前の言葉',
+    versesNext: '次の言葉',
+    versesAskDeeper: '自分の状況に合わせてさらに深く読む',
+    versesEmptySearch: '一致する聖句が見つかりませんでした。別の言葉で探すか「聖書を読む」でお尋ねください。',
     language: '言語',
     themeLight: '朝のぬくもり',
     themeDark: '夜のともしび',
@@ -504,8 +559,19 @@ export const translations: Record<Language, TranslationStrings> = {
     siteTaglineShort: '당신에게 평안을',
     siteSubtitle: '지칠 때 잠시 쉬어가세요 · 오래된 말씀 속에서 따뜻한 빛과 위로를',
     home: '홈',
+    verses: '말씀 서재',
     interpret: '말씀 읽기',
     counsel: '마음 나누기',
+    versesTitle: '엄선된 성경 말씀 서재',
+    versesDesc: '오랜 세월 마음을 어루만져 온 성경 구절과 따뜻한 해설 노트를 모았습니다. 기다림 없이 바로 읽어 보세요',
+    versesSearchPlaceholder: '구절, 성경 책명 또는 주제 검색 (예: 평안, 시편, 위로)...',
+    versesInstantNote: '엄선 해설 · 기다림 없이 바로 읽기',
+    versesReadMore: '해설 보기',
+    versesBackToList: '말씀 서재로 돌아가기',
+    versesPrev: '이전 말씀',
+    versesNext: '다음 말씀',
+    versesAskDeeper: '내 상황에 맞춰 이 구절 더 깊이 읽기',
+    versesEmptySearch: '일치하는 구절이 없어요. 다른 검색어를 입력하거나 「말씀 읽기」에서 직접 물어보세요.',
     language: '언어',
     themeLight: '아침의 온기',
     themeDark: '밤의 촛불',

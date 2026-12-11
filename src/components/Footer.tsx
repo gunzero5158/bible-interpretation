@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { useSupportDialog } from '@/components/SupportDialog';
 import { Button } from '@/components/ui/button';
@@ -30,6 +31,24 @@ export function Footer() {
           <p className="text-muted-foreground text-sm max-w-md mx-auto leading-relaxed">
             {t('footerText')}
           </p>
+
+          <nav
+            aria-label="Footer navigation"
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-ui text-muted-foreground"
+          >
+            <Link href="/" className="hover:text-primary transition-colors">
+              {t('home')}
+            </Link>
+            <Link href="/verses" className="hover:text-primary transition-colors">
+              {t('verses')}
+            </Link>
+            <Link href="/interpret" className="hover:text-primary transition-colors">
+              {t('interpret')}
+            </Link>
+            <Link href="/counsel" className="hover:text-primary transition-colors">
+              {t('counsel')}
+            </Link>
+          </nav>
 
           <div className="rounded-xl border border-gold/30 bg-card/75 px-6 py-4 shadow-xs">
             <p className="text-sm md:text-base text-foreground/85 italic leading-relaxed">

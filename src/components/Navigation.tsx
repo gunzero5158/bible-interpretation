@@ -15,10 +15,11 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { SacredCrossEmblem } from '@/components/SacredOrnaments';
 import { useSupportDialog } from '@/components/SupportDialog';
-import { BookOpen, Globe, Heart, Home, MessageCircle, Moon, Sun } from 'lucide-react';
+import { BookMarked, BookOpen, Globe, Heart, Home, MessageCircle, Moon, Sun } from 'lucide-react';
 
 const navItems = [
   { href: '/', key: 'home', icon: Home },
+  { href: '/verses', key: 'verses', icon: BookMarked },
   { href: '/interpret', key: 'interpret', icon: BookOpen },
   { href: '/counsel', key: 'counsel', icon: MessageCircle },
 ];
@@ -55,7 +56,10 @@ export function Navigation() {
         <nav className="hidden md:flex items-center gap-2" aria-label="Main navigation">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.href;
+            const isActive =
+              item.href === '/'
+                ? pathname === '/'
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.key}
@@ -151,13 +155,16 @@ export function Navigation() {
         <div className="flex items-center justify-around">
           {navItems.map((item) => {
             const Icon = item.icon;
-            const isActive = pathname === item.href;
+            const isActive =
+              item.href === '/'
+                ? pathname === '/'
+                : pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <Link
                 key={item.key}
                 href={item.href}
                 className={cn(
-                  'flex flex-col items-center gap-1 rounded-md px-3 py-1.5 min-w-[76px] font-ui transition-colors',
+                  'flex flex-col items-center gap-1 rounded-md px-2.5 py-1.5 min-w-[68px] font-ui transition-colors',
                   isActive ? 'text-primary bg-primary/10 font-medium' : 'text-muted-foreground'
                 )}
               >
