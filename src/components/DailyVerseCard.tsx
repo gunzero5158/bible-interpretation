@@ -1,11 +1,11 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
+import type { LocalizedVerseView } from '@/lib/verses/types';
 import {
   getFeaturedDailyIndexByUTCDate,
-  getFeaturedRandomIndex,
   getFeaturedVerseByIndex,
 } from '@/lib/verses/featured';
 import { stripMarkdownToPlainText } from '@/lib/markdown';
@@ -24,23 +24,127 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { cn } from '@/lib/utils';
+
+const SEEN_STORAGE_KEY = 'lampofword_seen_verse_ids_v1';
+
+function readSeenIds(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(SEEN_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed)
+      ? parsed.filter((x): x is string => typeof x === 'string')
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeSeenIds(ids: string[]) {
+  if (typeof window === 'undefined') return;
+  try {
+    // Keep a generous cap well above treasury size
+    window.localStorage.setItem(SEEN_STORAGE_KEY, JSON.stringify(ids.slice(-1000)));
+  } catch {
+    // Ignore storage quota errors
+  }
+}
 
 export function DailyVerseCard() {
   const { t, language } = useTranslation();
-  const [verseIndex, setVerseIndex] = useState<number>(() =>
-    getFeaturedDailyIndexByUTCDate()
+  const [initialIndex] = useState<number>(() => getFeaturedDailyIndexByUTCDate());
+  const [verse, setVerse] = useState<LocalizedVerseView>(
+    () => getFeaturedVerseByIndex(initialIndex, 'zh-CN').verse
   );
+  const [isCustomDrawn, setIsCustomDrawn] = useState(false);
+  const [isDrawing, setIsDrawing] = useState(false);
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const lastLangRef = useRef(language);
+  const verseIdRef = useRef(verse.id);
 
-  const { verse } = useMemo(
-    () => getFeaturedVerseByIndex(verseIndex, language),
-    [verseIndex, language]
-  );
+  // Keep verseIdRef in sync and record shown verses so "Another Verse" will not repeat them.
+  useEffect(() => {
+    verseIdRef.current = verse.id;
+    const seen = readSeenIds();
+    if (!seen.includes(verse.id)) {
+      writeSeenIds([...seen, verse.id]);
+    }
+  }, [verse.id]);
 
-  const handleAnotherVerse = () => {
-    setVerseIndex((prev) => getFeaturedRandomIndex(prev));
-  };
+  // Keep the currently displayed verse localized when the user switches languages.
+  useEffect(() => {
+    if (lastLangRef.current === language) return;
+    lastLangRef.current = language;
+
+    if (!isCustomDrawn) {
+      setVerse(getFeaturedVerseByIndex(initialIndex, language).verse);
+      return;
+    }
+
+    const controller = new AbortController();
+    fetch('/api/verses/random', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id: verseIdRef.current, lang: language }),
+      signal: controller.signal,
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data?.verse) {
+          setVerse(data.verse);
+        }
+      })
+      .catch(() => {
+        // Ignore abort or transient error
+      });
+
+    return () => controller.abort();
+  }, [language, isCustomDrawn, initialIndex]);
+
+  // On initial client hydration, align with stored language preference if non-zh-CN.
+  useEffect(() => {
+    if (!isCustomDrawn && language !== 'zh-CN') {
+      setVerse(getFeaturedVerseByIndex(initialIndex, language).verse);
+    }
+  }, [initialIndex, isCustomDrawn, language]);
+
+  const handleAnotherVerse = useCallback(async () => {
+    if (isDrawing) return;
+    setIsDrawing(true);
+    try {
+      const seen = readSeenIds();
+      const response = await fetch('/api/verses/random', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          lang: language,
+          excludeIds: seen,
+          currentId: verse.id,
+        }),
+      });
+      if (!response.ok) throw new Error('Failed to draw verse');
+      const data = await response.json();
+      if (data?.verse) {
+        setVerse(data.verse);
+        setIsCustomDrawn(true);
+        if (data.cycleReset) {
+          writeSeenIds([data.verse.id]);
+        } else {
+          const nextSeen = seen.includes(data.verse.id)
+            ? seen
+            : [...seen, data.verse.id];
+          writeSeenIds(nextSeen);
+        }
+      }
+    } catch {
+      toast.error(t('error'));
+    } finally {
+      setIsDrawing(false);
+    }
+  }, [isDrawing, language, verse.id, t]);
 
   const handleCopy = async () => {
     const cleanReflection = stripMarkdownToPlainText(verse.reflection);
@@ -84,9 +188,13 @@ export function DailyVerseCard() {
                 variant="outline"
                 size="sm"
                 onClick={handleAnotherVerse}
+                disabled={isDrawing}
                 className="gap-1.5 font-ui text-xs border-gold/35 bg-card/70 hover:bg-accent"
               >
-                <Shuffle className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
+                <Shuffle
+                  className={cn('h-3.5 w-3.5 text-primary', isDrawing && 'animate-spin')}
+                  aria-hidden="true"
+                />
                 <span>{t('anotherVerse')}</span>
               </Button>
             </div>

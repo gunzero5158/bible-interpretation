@@ -6,7 +6,13 @@ export type VerseCategory =
   | 'strength-hope'
   | 'wisdom-work'
   | 'love-relationships'
-  | 'faith-gratitude';
+  | 'faith-gratitude'
+  | 'morning-evening'
+  | 'family-parenting'
+  | 'growth-character'
+  | 'trials-renewal'
+  | 'jesus-gospel'
+  | 'psalms-proverbs';
 
 export interface VerseCategoryMeta {
   id: VerseCategory;
@@ -72,6 +78,66 @@ export const VERSE_CATEGORIES: VerseCategoryMeta[] = [
       en: 'Faith & Gratitude',
       ja: '信仰と感謝',
       ko: '믿음과 감사',
+    },
+  },
+  {
+    id: 'morning-evening',
+    label: {
+      'zh-CN': '晨祷与晚安',
+      'zh-TW': '晨禱與晚安',
+      en: 'Morning & Night',
+      ja: '朝と夜の祈り',
+      ko: '아침과 밤의 기도',
+    },
+  },
+  {
+    id: 'family-parenting',
+    label: {
+      'zh-CN': '婚姻与亲子',
+      'zh-TW': '婚姻與親子',
+      en: 'Family & Home',
+      ja: '家庭と親子',
+      ko: '가정과 자녀',
+    },
+  },
+  {
+    id: 'growth-character',
+    label: {
+      'zh-CN': '成长与品格',
+      'zh-TW': '成長與品格',
+      en: 'Growth & Character',
+      ja: '成長と品性',
+      ko: '성장과 성품',
+    },
+  },
+  {
+    id: 'trials-renewal',
+    label: {
+      'zh-CN': '低谷与更新',
+      'zh-TW': '低谷與更新',
+      en: 'Trials & Renewal',
+      ja: '試練と刷新',
+      ko: '시련과 회복',
+    },
+  },
+  {
+    id: 'jesus-gospel',
+    label: {
+      'zh-CN': '认识耶稣与福音',
+      'zh-TW': '認識耶穌與福音',
+      en: 'Jesus & Gospel',
+      ja: 'イエスと福音',
+      ko: '예수님과 복음',
+    },
+  },
+  {
+    id: 'psalms-proverbs',
+    label: {
+      'zh-CN': '诗篇与箴言精华',
+      'zh-TW': '詩篇與箴言精華',
+      en: 'Psalms & Proverbs',
+      ja: '詩編と箴言',
+      ko: '시편과 잠언',
     },
   },
 ];
