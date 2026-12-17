@@ -98,3 +98,16 @@ Desktop.ini
 .turbo
 
 .coze-logs
+
+# Mobile / Android build artifacts & local signing keystores
+.mobile-export-stash/
+public/data/verses-full.json
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/local.properties
+android/keystore/
+*.jks
+*.keystore
+releases/*.apk

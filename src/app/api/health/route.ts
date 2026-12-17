@@ -1,12 +1,18 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { resolveAIProvider } from '@/lib/ai/provider';
+import { getCorsHeaders, handleCorsPreflight } from '@/lib/cors';
+
+export async function OPTIONS(request: NextRequest) {
+  return handleCorsPreflight(request);
+}
 
 /**
  * Lightweight health check endpoint for RackNerd VPS systemd/reverse-proxy verification.
  * Exposes active AI provider metadata without revealing any credentials.
  */
-export async function GET() {
+export async function GET(request: NextRequest) {
   const resolved = resolveAIProvider();
+  const corsHeaders = getCorsHeaders(request);
 
   return NextResponse.json(
     {
@@ -19,6 +25,7 @@ export async function GET() {
     {
       status: 200,
       headers: {
+        ...corsHeaders,
         'Cache-Control': 'no-store',
       },
     }

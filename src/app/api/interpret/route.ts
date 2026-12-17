@@ -9,6 +9,11 @@ import {
   streamAIResponse,
   streamFallbackText,
 } from '@/lib/ai/provider';
+import { getCorsHeaders, handleCorsPreflight } from '@/lib/cors';
+
+export async function OPTIONS(request: NextRequest) {
+  return handleCorsPreflight(request);
+}
 
 const languagePrompts: Record<Language, string> = {
   'zh-CN': '请用温和、通俗易懂、像贴心同伴一样聊天的简体中文回复。',
@@ -102,19 +107,23 @@ Whether you are carrying stress at work, strain at home, or quiet uncertainty ab
 }
 
 export async function POST(request: NextRequest) {
+  const corsHeaders = getCorsHeaders(request);
   try {
     const body = await request.json();
     const verse = typeof body?.verse === 'string' ? body.verse.trim() : '';
     const lang = normalizeLanguage(body?.lang);
 
     if (!verse) {
-      return NextResponse.json({ error: 'Verse is required' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Verse is required' },
+        { status: 400, headers: corsHeaders }
+      );
     }
 
     if (verse.length > 1200) {
       return NextResponse.json(
         { error: 'Input exceeds maximum length of 1200 characters' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       );
     }
 
@@ -140,6 +149,7 @@ export async function POST(request: NextRequest) {
 
       return new Response(readable, {
         headers: {
+          ...corsHeaders,
           'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',
           Connection: 'keep-alive',
@@ -207,6 +217,7 @@ Passage / Request: ${verse}`;
 
     return new Response(readable, {
       headers: {
+        ...corsHeaders,
         'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache, no-transform',
         Connection: 'keep-alive',
@@ -217,7 +228,7 @@ Passage / Request: ${verse}`;
     console.error('Interpret API error:', error);
     return NextResponse.json(
       { error: 'Failed to interpret verse' },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     );
   }
 }

@@ -1,15 +1,29 @@
 {
   "name": "bible-interpretation",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 5000",
     "build": "next build",
     "start": "next start -p 5000",
     "lint": "eslint",
-    "ts-check": "tsc --noEmit"
+    "ts-check": "tsc --noEmit",
+    "mobile:export": "node scripts/build-mobile.mjs",
+    "mobile:assets": "node scripts/generate-android-assets.mjs",
+    "android:sync": "npx cap sync android",
+    "android:apk": "node scripts/build-apk.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/browser": "^7.0.5",
+    "@capacitor/clipboard": "^7.0.4",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/filesystem": "^7.1.9",
+    "@capacitor/haptics": "^7.0.5",
+    "@capacitor/share": "^7.0.4",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
     "@google/genai": "^3.8.0",
     "@hookform/resolvers": "^5.2.2",
     "@radix-ui/react-accordion": "^1.2.12",
@@ -59,6 +73,7 @@
     "zod": "^4.3.5"
   },
   "devDependencies": {
+    "@capacitor/cli": "^7.6.11",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -66,6 +81,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.1.1",
     "shadcn": "latest",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "tsx": "^4.19.2",
     "typescript": "^5"

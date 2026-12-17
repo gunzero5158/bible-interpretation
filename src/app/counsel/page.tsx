@@ -1,8 +1,10 @@
 'use client';
 
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { quickCounselPrompts } from '@/lib/i18n';
+import { getApiUrl } from '@/lib/api';
+import { copyTextSafe, triggerLightHaptic } from '@/lib/native';
 import {
   GothicArchDivider,
   ManuscriptCorners,
@@ -17,6 +19,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import {
+  ArrowRight,
   Check,
   Copy,
   Feather,
@@ -40,21 +43,26 @@ export default function CounselPage() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const resultCardRef = useRef<HTMLDivElement | null>(null);
 
   const runCounsel = useCallback(
     async (targetQuestion: string) => {
       const trimmed = targetQuestion.trim();
       if (!trimmed) return;
 
+      void triggerLightHaptic();
       setSubmittedQuestion(trimmed);
       setIsLoading(true);
       setError(null);
       setContent('');
       setIsRefused(false);
       setIsDemoMode(false);
+      setTimeout(() => {
+        resultCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
 
       try {
-        const response = await fetch('/api/counsel', {
+        const response = await fetch(getApiUrl('/api/counsel'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -125,12 +133,14 @@ export default function CounselPage() {
 
   const handleCopy = async () => {
     if (!content) return;
-    await navigator.clipboard.writeText(
+    const ok = await copyTextSafe(
       `${submittedQuestion}\n\n${stripMarkdownToPlainText(content)}`
     );
-    setCopied(true);
-    toast.success(t('copySuccess'));
-    setTimeout(() => setCopied(false), 2000);
+    if (ok) {
+      setCopied(true);
+      toast.success(t('copySuccess'));
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const samples = quickCounselPrompts[language] || quickCounselPrompts['zh-CN'];
@@ -138,26 +148,26 @@ export default function CounselPage() {
   return (
     <div className="flex-1">
       {/* Sanctuary Header */}
-      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-12 md:py-16 transition-colors duration-300">
-        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
-        <div className="container relative mx-auto px-4 text-center space-y-4">
-          <div className="inline-flex items-center justify-center h-14 w-14 rounded-full border border-sanctuary-accent/40 bg-sanctuary-accent/10 text-sanctuary-accent">
-            <Heart className="h-6 w-6" aria-hidden="true" />
+      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-7 md:py-16 transition-colors duration-300">
+        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[320px] w-[320px] md:h-[380px] md:w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
+        <div className="container relative mx-auto px-4 text-center space-y-2.5 md:space-y-4">
+          <div className="inline-flex items-center justify-center h-11 w-11 md:h-14 md:w-14 rounded-full border border-sanctuary-accent/40 bg-sanctuary-accent/10 text-sanctuary-accent">
+            <Heart className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-wide">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold tracking-wide">
             {t('scriptureCounsel')}
           </h1>
-          <p className="text-sanctuary-muted max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+          <p className="text-sanctuary-muted max-w-xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
             {t('scriptureCounselDesc')}
           </p>
         </div>
       </section>
 
       {/* Main Content */}
-      <section className="container mx-auto px-4 py-10 max-w-3xl">
-        <Card className="relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/40">
+      <section className="container mx-auto px-3 sm:px-4 py-6 md:py-10 max-w-3xl">
+        <Card className="relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/40 rounded-2xl">
           <ManuscriptCorners />
-          <CardContent className="p-6 md:p-8 space-y-6">
+          <CardContent className="p-5 sm:p-6 md:p-8 space-y-5 md:space-y-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2.5">
                 <Label htmlFor="question" className="text-base font-semibold flex items-center gap-2">
@@ -169,7 +179,7 @@ export default function CounselPage() {
                   placeholder={t('counselPlaceholder')}
                   value={question}
                   onChange={(e) => setQuestion(e.target.value)}
-                  className="min-h-[150px] text-base resize-none bg-background/70 border-gold/35 focus-visible:ring-primary"
+                  className="min-h-[132px] md:min-h-[150px] text-[15px] md:text-base resize-none bg-background/70 border-gold/35 focus-visible:ring-primary rounded-xl"
                   disabled={isLoading}
                 />
               </div>
@@ -185,13 +195,17 @@ export default function CounselPage() {
                       disabled={isLoading}
                       onClick={() => handleQuickPrompt(sample)}
                       className={cn(
-                        'text-left font-ui text-xs px-3.5 py-2.5 rounded-lg border transition-colors cursor-pointer',
+                        'text-left font-ui text-xs px-3.5 py-3 rounded-xl border transition-colors cursor-pointer flex items-center justify-between gap-2.5 active:scale-[0.99]',
                         question === sample
                           ? 'bg-primary/12 border-primary text-foreground font-medium'
                           : 'bg-secondary/50 border-gold/25 text-foreground/85 hover:bg-accent/70'
                       )}
                     >
-                      {sample}
+                      <span className="leading-relaxed">{sample}</span>
+                      <ArrowRight
+                        className="h-3.5 w-3.5 shrink-0 text-primary/70"
+                        aria-hidden="true"
+                      />
                     </button>
                   ))}
                 </div>
@@ -200,7 +214,7 @@ export default function CounselPage() {
               <Button
                 type="submit"
                 disabled={isLoading || !question.trim()}
-                className="w-full sm:w-auto gap-2 font-ui"
+                className="w-full sm:w-auto h-12 sm:h-11 gap-2 font-ui disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:border disabled:border-border"
                 size="lg"
               >
                 {isLoading ? (
@@ -241,8 +255,9 @@ export default function CounselPage() {
         {/* Response Card */}
         {(content || isLoading) && (
           <Card
+            ref={resultCardRef}
             className={cn(
-              'mt-8 relative overflow-hidden bg-card/95 parchment-surface manuscript-frame',
+              'mt-6 md:mt-8 relative overflow-hidden bg-card/95 parchment-surface manuscript-frame rounded-2xl scroll-mt-16',
               isRefused ? 'border-gold/55' : 'border-gold/40'
             )}
           >

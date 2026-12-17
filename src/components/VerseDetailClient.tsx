@@ -26,6 +26,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
+import { getVerseDetailHref } from '@/lib/api';
+import { copyTextSafe, triggerLightHaptic } from '@/lib/native';
 
 interface VerseDetailClientProps {
   entry: LocalizedVerseEntry;
@@ -47,22 +49,24 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
 
   const handleCopy = async () => {
     const clean = stripMarkdownToPlainText(reflection);
-    await navigator.clipboard.writeText(`“${text}”\n— ${ref}\n\n${clean}`);
-    setCopied(true);
-    toast.success(t('copySuccess'));
-    setTimeout(() => setCopied(false), 2000);
+    const ok = await copyTextSafe(`“${text}”\n— ${ref}\n\n${clean}`);
+    if (ok) {
+      setCopied(true);
+      toast.success(t('copySuccess'));
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (
     <div className="flex-1">
-      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-12 md:py-16 transition-colors duration-300">
-        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[360px] w-[360px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
-        <div className="container relative mx-auto px-4 max-w-3xl text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 dark:border-gold/40 bg-card/70 dark:bg-gold/10 px-4 py-1 text-xs font-ui tracking-wider text-sanctuary-accent dark:text-gold shadow-xs">
+      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-7 md:py-16 transition-colors duration-300">
+        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[300px] w-[300px] md:h-[360px] md:w-[360px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
+        <div className="container relative mx-auto px-4 max-w-3xl text-center space-y-2.5 md:space-y-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 dark:border-gold/40 bg-card/70 dark:bg-gold/10 px-3.5 py-1 text-xs font-ui tracking-wider text-sanctuary-accent dark:text-gold shadow-xs">
             <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{theme}</span>
           </div>
-          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-wide text-sanctuary-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold tracking-wide text-sanctuary-foreground">
             {ref}
           </h1>
           <p className="text-xs md:text-sm font-ui text-sanctuary-muted">
@@ -71,8 +75,8 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
         </div>
       </section>
 
-      <section className="container mx-auto px-4 py-10 md:py-12 max-w-3xl space-y-8">
-        <div>
+      <section className="container mx-auto px-3 sm:px-4 py-6 md:py-12 max-w-3xl space-y-6 md:space-y-8">
+        <div className="hidden md:block">
           <Link
             href="/verses"
             className="inline-flex items-center gap-1.5 text-sm font-ui text-muted-foreground hover:text-primary transition-colors"
@@ -84,9 +88,9 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
 
         <Card className="relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/40 rounded-2xl">
           <ManuscriptCorners />
-          <CardContent className="p-6 md:p-10 space-y-8">
-            <blockquote className="text-center space-y-4 py-2">
-              <p className="font-display text-2xl md:text-3xl leading-relaxed text-foreground tracking-wide">
+          <CardContent className="p-5 sm:p-6 md:p-10 space-y-6 md:space-y-8">
+            <blockquote className="text-center space-y-3.5 md:space-y-4 py-1 sm:py-2">
+              <p className="font-display text-xl sm:text-2xl md:text-3xl leading-relaxed text-foreground tracking-wide">
                 “{text}”
               </p>
               <footer className="font-ui text-sm font-medium text-primary tracking-wider">
@@ -104,14 +108,14 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
               <ScriptureMarkdown content={reflection} />
             </div>
 
-            <div className="pt-4 border-t border-gold/20 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-2">
+            <div className="pt-4 border-t border-gold/20 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3">
+              <div className="grid grid-cols-2 sm:flex items-center gap-2 w-full sm:w-auto">
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={handleCopy}
-                  className="gap-1.5 font-ui text-xs border-gold/35"
+                  className="h-10 sm:h-9 gap-1.5 font-ui text-xs border-gold/35"
                 >
                   {copied ? (
                     <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
@@ -124,15 +128,18 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => setShareOpen(true)}
-                  className="gap-1.5 font-ui text-xs border-gold/35"
+                  onClick={() => {
+                    void triggerLightHaptic();
+                    setShareOpen(true);
+                  }}
+                  className="h-10 sm:h-9 gap-1.5 font-ui text-xs border-gold/35"
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t('createShareCard')}</span>
                 </Button>
               </div>
 
-              <Button asChild size="sm" className="gap-1.5 font-ui text-xs">
+              <Button asChild size="sm" className="h-11 sm:h-9 w-full sm:w-auto gap-1.5 font-ui text-xs">
                 <Link href={`/interpret?verse=${encodeURIComponent(ref)}`}>
                   <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{t('versesAskDeeper')}</span>
@@ -150,7 +157,7 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
           className="grid grid-cols-1 sm:grid-cols-2 gap-4"
         >
           <Link
-            href={`/verses/${prev.id}`}
+            href={getVerseDetailHref(prev.id)}
             className="group rounded-xl border border-gold/30 bg-card/85 px-5 py-4 hover:border-gold/65 transition-all flex items-center gap-3"
           >
             <ArrowLeft
@@ -166,7 +173,7 @@ export function VerseDetailClient({ entry, prev, next }: VerseDetailClientProps)
           </Link>
 
           <Link
-            href={`/verses/${next.id}`}
+            href={getVerseDetailHref(next.id)}
             className="group rounded-xl border border-gold/30 bg-card/85 px-5 py-4 hover:border-gold/65 transition-all flex items-center justify-end text-right gap-3"
           >
             <div className="min-w-0">

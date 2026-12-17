@@ -1,8 +1,10 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from '@/components/ThemeProvider';
 import { I18nProvider } from '@/hooks/I18nProvider';
 import { SupportDialogProvider } from '@/components/SupportDialog';
 import { Navigation } from '@/components/Navigation';
+import { MobileBottomNav } from '@/components/MobileBottomNav';
+import { MobileAppBridge } from '@/components/MobileAppBridge';
 import { Footer } from '@/components/Footer';
 import { Toaster } from '@/components/ui/sonner';
 import {
@@ -13,6 +15,17 @@ import {
   SITE_URL,
 } from '@/lib/site';
 import './globals.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f8f4eb' },
+    { media: '(prefers-color-scheme: dark)', color: '#0e131e' },
+  ],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -98,10 +111,19 @@ export default function RootLayout({
         >
           <I18nProvider>
             <SupportDialogProvider>
+              <MobileAppBridge />
               <Navigation />
-              <main className="flex-1 flex flex-col">{children}</main>
+              <main className="flex-1 flex flex-col pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+                {children}
+              </main>
               <Footer />
-              <Toaster position="bottom-center" />
+              <MobileBottomNav />
+              <Toaster
+                position="bottom-center"
+                toastOptions={{
+                  className: 'mb-16 md:mb-0',
+                }}
+              />
             </SupportDialogProvider>
           </I18nProvider>
         </ThemeProvider>

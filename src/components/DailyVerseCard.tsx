@@ -3,11 +3,13 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
-import type { LocalizedVerseView } from '@/lib/verses/types';
+import type { LocalizedVerseEntry, LocalizedVerseView } from '@/lib/verses/types';
 import {
   getFeaturedDailyIndexByUTCDate,
   getFeaturedVerseByIndex,
 } from '@/lib/verses/featured';
+import { getApiUrl, getVerseDetailHref, isMobileExportBuild } from '@/lib/api';
+import { copyTextSafe, triggerLightHaptic } from '@/lib/native';
 import { stripMarkdownToPlainText } from '@/lib/markdown';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -27,6 +29,38 @@ import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
 
 const SEEN_STORAGE_KEY = 'lampofword_seen_verse_ids_v1';
+
+let offlineTreasuryCache: LocalizedVerseEntry[] | null = null;
+
+async function loadOfflineTreasury(): Promise<LocalizedVerseEntry[] | null> {
+  if (offlineTreasuryCache) return offlineTreasuryCache;
+  try {
+    const res = await fetch('/data/verses-full.json');
+    if (!res.ok) return null;
+    const data = (await res.json()) as LocalizedVerseEntry[];
+    if (Array.isArray(data) && data.length > 0) {
+      offlineTreasuryCache = data;
+      return data;
+    }
+  } catch {
+    // Fallback to API or featured list
+  }
+  return null;
+}
+
+function serializeLocalEntry(
+  entry: LocalizedVerseEntry,
+  lang: keyof LocalizedVerseEntry['ref']
+): LocalizedVerseView {
+  return {
+    id: entry.id,
+    category: entry.category ?? 'faith-gratitude',
+    ref: entry.ref[lang] || entry.ref['zh-CN'],
+    text: entry.text[lang] || entry.text['zh-CN'],
+    theme: entry.theme[lang] || entry.theme['zh-CN'],
+    reflection: entry.reflection[lang] || entry.reflection['zh-CN'],
+  };
+}
 
 function readSeenIds(): string[] {
   if (typeof window === 'undefined') return [];
@@ -84,8 +118,18 @@ export function DailyVerseCard() {
       return;
     }
 
+    if (isMobileExportBuild()) {
+      void loadOfflineTreasury().then((all) => {
+        const found = all?.find((item) => item.id === verseIdRef.current);
+        if (found) {
+          setVerse(serializeLocalEntry(found, language));
+        }
+      });
+      return;
+    }
+
     const controller = new AbortController();
-    fetch('/api/verses/random', {
+    fetch(getApiUrl('/api/verses/random'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ id: verseIdRef.current, lang: language }),
@@ -113,10 +157,37 @@ export function DailyVerseCard() {
 
   const handleAnotherVerse = useCallback(async () => {
     if (isDrawing) return;
+    void triggerLightHaptic();
     setIsDrawing(true);
     try {
       const seen = readSeenIds();
-      const response = await fetch('/api/verses/random', {
+
+      // Offline-first full-treasury draw in Android static export builds
+      if (isMobileExportBuild()) {
+        const all = await loadOfflineTreasury();
+        if (all && all.length > 0) {
+          const excluded = new Set(seen);
+          excluded.add(verse.id);
+          let pool = all.filter((entry) => !excluded.has(entry.id));
+          let cycleReset = false;
+          if (pool.length === 0) {
+            cycleReset = true;
+            pool = all.filter((entry) => entry.id !== verse.id);
+            if (pool.length === 0) pool = all;
+          }
+          const chosen = pool[Math.floor(Math.random() * pool.length)];
+          setVerse(serializeLocalEntry(chosen, language));
+          setIsCustomDrawn(true);
+          if (cycleReset) {
+            writeSeenIds([chosen.id]);
+          } else {
+            writeSeenIds(seen.includes(chosen.id) ? seen : [...seen, chosen.id]);
+          }
+          return;
+        }
+      }
+
+      const response = await fetch(getApiUrl('/api/verses/random'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -149,10 +220,12 @@ export function DailyVerseCard() {
   const handleCopy = async () => {
     const cleanReflection = stripMarkdownToPlainText(verse.reflection);
     const text = `“${verse.text}”\n— ${verse.ref}\n\n${cleanReflection}`;
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    toast.success(t('copySuccess'));
-    setTimeout(() => setCopied(false), 2000);
+    const ok = await copyTextSafe(text);
+    if (ok) {
+      setCopied(true);
+      toast.success(t('copySuccess'));
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   return (
@@ -161,35 +234,37 @@ export function DailyVerseCard() {
         <ManuscriptCorners />
 
         {/* Liturgical Header Strip */}
-        <div className="bg-secondary/65 dark:bg-secondary/45 px-6 md:px-8 py-4 border-b border-gold/25">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full border border-gold/45 bg-primary/12 text-primary">
+        <div className="bg-secondary/65 dark:bg-secondary/45 px-4 sm:px-6 md:px-8 py-3.5 md:py-4 border-b border-gold/25">
+          <div className="flex items-start sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-full border border-gold/45 bg-primary/12 text-primary shrink-0">
                 <Sparkles className="h-4 w-4" aria-hidden="true" />
               </div>
-              <div>
-                <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="font-display text-xl font-bold text-foreground tracking-wide">
-                    {t('todaysVerse')}
-                  </h2>
+              <div className="min-w-0">
+                <h2 className="font-display text-lg sm:text-xl font-bold text-foreground tracking-wide leading-tight">
+                  {t('todaysVerse')}
+                </h2>
+                <div className="flex items-center gap-2 flex-wrap mt-1">
                   {verse.theme && (
                     <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-ui font-medium bg-crimson/12 text-crimson border border-crimson/25">
                       {verse.theme}
                     </span>
                   )}
+                  <p className="font-ui text-xs text-muted-foreground hidden sm:block">
+                    {t('refreshDaily')}
+                  </p>
                 </div>
-                <p className="font-ui text-xs text-muted-foreground">{t('refreshDaily')}</p>
               </div>
             </div>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center shrink-0">
               <Button
                 type="button"
                 variant="outline"
                 size="sm"
                 onClick={handleAnotherVerse}
                 disabled={isDrawing}
-                className="gap-1.5 font-ui text-xs border-gold/35 bg-card/70 hover:bg-accent"
+                className="h-9 gap-1.5 font-ui text-xs border-gold/35 bg-card/80 hover:bg-accent active:scale-95 transition-transform"
               >
                 <Shuffle
                   className={cn('h-3.5 w-3.5 text-primary', isDrawing && 'animate-spin')}
@@ -201,28 +276,28 @@ export function DailyVerseCard() {
           </div>
         </div>
 
-        <CardContent className="p-6 md:p-10 space-y-8">
+        <CardContent className="p-5 sm:p-6 md:p-10 space-y-6 md:space-y-8">
           {/* Illuminated Scripture Quote */}
-          <blockquote className="relative px-2 md:px-6 py-2">
-            <p className="scripture-dropcap text-xl md:text-2xl leading-[1.75] text-foreground font-medium tracking-wide">
+          <blockquote className="relative px-1 sm:px-2 md:px-6 py-1 sm:py-2">
+            <p className="scripture-dropcap text-lg sm:text-xl md:text-2xl leading-[1.78] text-foreground font-medium tracking-wide">
               {verse.text}
             </p>
-            <footer className="mt-5 flex items-center justify-between flex-wrap gap-3 pt-2">
+            <footer className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
               <Link
-                href={`/verses/${verse.id}`}
+                href={getVerseDetailHref(verse.id)}
                 className="not-italic inline-flex items-center gap-2 text-sm md:text-base font-semibold text-primary hover:underline underline-offset-4 tracking-wide"
               >
                 <span className="h-px w-6 bg-gold/70" aria-hidden="true" />
                 <cite className="not-italic">{verse.ref}</cite>
               </Link>
 
-              <div className="flex flex-wrap items-center gap-2">
+              <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto">
                 <Button
                   type="button"
-                  variant="ghost"
+                  variant="outline"
                   size="sm"
                   onClick={handleCopy}
-                  className="gap-1.5 font-ui text-xs text-muted-foreground hover:text-foreground"
+                  className="h-10 sm:h-9 gap-1.5 font-ui text-xs border-gold/35 text-foreground/85 hover:text-foreground"
                 >
                   {copied ? (
                     <Check className="h-3.5 w-3.5 text-emerald-600" />
@@ -236,15 +311,21 @@ export function DailyVerseCard() {
                   type="button"
                   variant="outline"
                   size="sm"
-                  onClick={() => setShareOpen(true)}
-                  className="gap-1.5 font-ui text-xs border-gold/35"
+                  onClick={() => {
+                    void triggerLightHaptic();
+                    setShareOpen(true);
+                  }}
+                  className="h-10 sm:h-9 gap-1.5 font-ui text-xs border-gold/35"
                 >
                   <ImageIcon className="h-3.5 w-3.5 text-primary" aria-hidden="true" />
                   <span>{t('createShareCard')}</span>
                 </Button>
 
-                <Link href={`/interpret?verse=${encodeURIComponent(verse.ref)}`}>
-                  <Button type="button" size="sm" className="gap-1.5 font-ui text-xs">
+                <Link
+                  href={`/interpret?verse=${encodeURIComponent(verse.ref)}`}
+                  className="col-span-2 sm:col-span-1"
+                >
+                  <Button type="button" size="sm" className="w-full sm:w-auto h-10 sm:h-9 gap-1.5 font-ui text-xs">
                     <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>{t('deepInterpret')}</span>
                   </Button>

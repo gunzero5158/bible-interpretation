@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import type { Language } from '@/lib/i18n';
 import { DAILY_VERSES, getVerseEntryById } from '@/lib/verses';
+import { getCorsHeaders, handleCorsPreflight } from '@/lib/cors';
+
+export async function OPTIONS(request: NextRequest) {
+  return handleCorsPreflight(request);
+}
 
 function normalizeLanguage(raw: unknown): Language {
   if (raw === 'zh-TW' || raw === 'en' || raw === 'ja' || raw === 'ko') {
@@ -25,6 +30,7 @@ function serializeEntry(entry: (typeof DAILY_VERSES)[number], lang: Language) {
  * across the entire Scripture treasury without bloating the client bundle.
  */
 export async function POST(request: NextRequest) {
+  const corsHeaders = getCorsHeaders(request);
   try {
     const body = await request.json().catch(() => ({}));
     const lang = normalizeLanguage(body?.lang);
@@ -40,7 +46,7 @@ export async function POST(request: NextRequest) {
             total: DAILY_VERSES.length,
             cycleReset: false,
           },
-          { headers: { 'Cache-Control': 'no-store' } }
+          { headers: { ...corsHeaders, 'Cache-Control': 'no-store' } }
         );
       }
     }
@@ -72,10 +78,13 @@ export async function POST(request: NextRequest) {
         remainingUnseen: Math.max(0, pool.length - 1),
         cycleReset,
       },
-      { headers: { 'Cache-Control': 'no-store' } }
+      { headers: { ...corsHeaders, 'Cache-Control': 'no-store' } }
     );
   } catch (error) {
     console.error('Random verse API error:', error);
-    return NextResponse.json({ error: 'Failed to load verse' }, { status: 500 });
+    return NextResponse.json(
+      { error: 'Failed to load verse' },
+      { status: 500, headers: corsHeaders }
+    );
   }
 }

@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { useSupportDialog } from '@/components/SupportDialog';
+import { isMobileExportBuild } from '@/lib/api';
 import { Button } from '@/components/ui/button';
 import {
   GothicArchDivider,
@@ -15,8 +16,28 @@ export function Footer() {
   const { t } = useTranslation();
   const { openSupportDialog } = useSupportDialog();
 
+  if (isMobileExportBuild()) {
+    return (
+      <footer className="border-t border-gold/20 bg-secondary/30 dark:bg-card/35 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] pt-5 px-4">
+        <div className="max-w-md mx-auto text-center space-y-2.5">
+          <button
+            type="button"
+            onClick={openSupportDialog}
+            className="inline-flex items-center gap-1.5 font-ui text-xs text-muted-foreground hover:text-primary transition-colors py-1.5 px-3"
+          >
+            <Heart className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+            <span>{t('supportNavBtn')}</span>
+          </button>
+          <p className="font-ui text-[11px] text-muted-foreground tracking-wide">
+            {t('footerColophon')}
+          </p>
+        </div>
+      </footer>
+    );
+  }
+
   return (
-    <footer className="border-t border-gold/25 bg-secondary/45 dark:bg-card/50 mt-auto">
+    <footer className="border-t border-gold/25 bg-secondary/45 dark:bg-card/50 mt-auto pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0">
       <div className="container mx-auto px-4 py-12">
         <div className="max-w-2xl mx-auto text-center space-y-6">
           <GothicArchDivider className="max-w-xs mx-auto" />

@@ -9,6 +9,11 @@ import {
   streamAIResponse,
   streamFallbackText,
 } from '@/lib/ai/provider';
+import { getCorsHeaders, handleCorsPreflight } from '@/lib/cors';
+
+export async function OPTIONS(request: NextRequest) {
+  return handleCorsPreflight(request);
+}
 
 const languagePrompts: Record<Language, string> = {
   'zh-CN': '请用温和、真挚、不居高临下、像深夜知心朋友一样倾听的简体中文回复。',
@@ -201,19 +206,23 @@ Jesus does not ask you to fix everything before coming close—He welcomes you r
 }
 
 export async function POST(request: NextRequest) {
+  const corsHeaders = getCorsHeaders(request);
   try {
     const body = await request.json();
     const question = typeof body?.question === 'string' ? body.question.trim() : '';
     const lang = normalizeLanguage(body?.lang);
 
     if (!question) {
-      return NextResponse.json({ error: 'Question is required' }, { status: 400 });
+      return NextResponse.json(
+        { error: 'Question is required' },
+        { status: 400, headers: corsHeaders }
+      );
     }
 
     if (question.length > 2000) {
       return NextResponse.json(
         { error: 'Input exceeds maximum length of 2000 characters' },
-        { status: 400 }
+        { status: 400, headers: corsHeaders }
       );
     }
 
@@ -240,6 +249,7 @@ export async function POST(request: NextRequest) {
 
       return new Response(readable, {
         headers: {
+          ...corsHeaders,
           'Content-Type': 'text/event-stream; charset=utf-8',
           'Cache-Control': 'no-cache, no-transform',
           Connection: 'keep-alive',
@@ -313,6 +323,7 @@ Respond warmly and plainly, fitting whether they need comfort for life or gentle
 
     return new Response(readable, {
       headers: {
+        ...corsHeaders,
         'Content-Type': 'text/event-stream; charset=utf-8',
         'Cache-Control': 'no-cache, no-transform',
         Connection: 'keep-alive',
@@ -323,7 +334,7 @@ Respond warmly and plainly, fitting whether they need comfort for life or gentle
     console.error('Counsel API error:', error);
     return NextResponse.json(
       { error: 'Failed to provide counsel' },
-      { status: 500 }
+      { status: 500, headers: corsHeaders }
     );
   }
 }

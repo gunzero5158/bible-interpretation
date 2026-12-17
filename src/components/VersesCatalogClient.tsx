@@ -24,6 +24,8 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { getVerseDetailHref } from '@/lib/api';
+import { triggerLightHaptic } from '@/lib/native';
 
 const PAGE_SIZE = 18;
 
@@ -104,6 +106,7 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
   }, [filteredItems, safePage]);
 
   const handleCategoryChange = (cat: 'all' | VerseCategory) => {
+    void triggerLightHaptic();
     setSelectedCategory(cat);
     setCurrentPage(1);
   };
@@ -114,6 +117,7 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
   };
 
   const handlePageChange = (page: number) => {
+    void triggerLightHaptic();
     const next = Math.max(1, Math.min(totalPages, page));
     setCurrentPage(next);
     listTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -128,17 +132,17 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
 
   return (
     <div className="flex-1">
-      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-12 md:py-16 transition-colors duration-300">
-        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
-        <div className="container relative mx-auto px-4 text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 dark:border-gold/40 bg-card/70 dark:bg-gold/10 px-4 py-1 text-xs font-ui tracking-wider text-sanctuary-accent dark:text-gold shadow-xs">
+      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-7 md:py-16 transition-colors duration-300">
+        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[320px] w-[320px] md:h-[380px] md:w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
+        <div className="container relative mx-auto px-4 text-center space-y-2.5 md:space-y-4">
+          <div className="inline-flex items-center gap-2 rounded-full border border-gold/45 dark:border-gold/40 bg-card/70 dark:bg-gold/10 px-3.5 py-1 text-xs font-ui tracking-wider text-sanctuary-accent dark:text-gold shadow-xs">
             <BookMarked className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t('versesInstantNote')}</span>
           </div>
-          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-wide text-sanctuary-foreground">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold tracking-wide text-sanctuary-foreground">
             {t('versesTitle')}
           </h1>
-          <p className="text-sm md:text-base text-sanctuary-muted max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm md:text-base text-sanctuary-muted max-w-2xl mx-auto leading-relaxed">
             {t('versesDesc')}
           </p>
         </div>
@@ -146,7 +150,7 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
 
       <section
         ref={listTopRef}
-        className="container mx-auto px-4 py-10 md:py-12 max-w-5xl space-y-6 scroll-mt-20"
+        className="container mx-auto px-4 py-6 md:py-12 max-w-5xl space-y-5 md:space-y-6 scroll-mt-16 md:scroll-mt-20"
       >
         {/* Search Input */}
         <div className="max-w-xl mx-auto relative">
@@ -159,13 +163,13 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
             value={query}
             onChange={(e) => handleQueryChange(e.target.value)}
             placeholder={t('versesSearchPlaceholder')}
-            className="pl-10 h-11 bg-card border-gold/35 focus-visible:ring-primary/40"
+            className="pl-10 h-11 text-base sm:text-sm bg-card border-gold/35 focus-visible:ring-primary/40 rounded-xl"
           />
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs (Horizontal scrollable strip with soft right fade on phones) */}
         <div
-          className="flex flex-wrap items-center justify-center gap-2"
+          className="flex flex-nowrap sm:flex-wrap items-center sm:justify-center gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 pr-10 pb-1 sm:mx-0 sm:px-0 sm:pr-0 sm:pb-0 [mask-image:linear-gradient(to_right,black_88%,transparent)] sm:[mask-image:none]"
           role="tablist"
           aria-label="Scripture categories"
         >
@@ -175,7 +179,7 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
             aria-selected={selectedCategory === 'all'}
             onClick={() => handleCategoryChange('all')}
             className={cn(
-              'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-ui font-medium border transition-all cursor-pointer',
+              'shrink-0 inline-flex items-center gap-1.5 rounded-full h-9 px-3.5 text-xs font-ui font-medium border transition-all cursor-pointer active:scale-95',
               selectedCategory === 'all'
                 ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                 : 'bg-card/80 text-muted-foreground border-gold/30 hover:border-gold/65 hover:text-foreground'
@@ -196,7 +200,7 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
                 aria-selected={active}
                 onClick={() => handleCategoryChange(cat.id)}
                 className={cn(
-                  'inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-ui font-medium border transition-all cursor-pointer',
+                  'shrink-0 inline-flex items-center gap-1.5 rounded-full h-9 px-3.5 text-xs font-ui font-medium border transition-all cursor-pointer active:scale-95',
                   active
                     ? 'bg-primary text-primary-foreground border-primary shadow-xs'
                     : 'bg-card/80 text-muted-foreground border-gold/30 hover:border-gold/65 hover:text-foreground'
@@ -260,7 +264,7 @@ export function VersesCatalogClient({ summaries }: VersesCatalogClientProps) {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
               {paginatedItems.map((item) => (
-                <Link key={item.id} href={`/verses/${item.id}`} className="group block h-full">
+                <Link key={item.id} href={getVerseDetailHref(item.id)} className="group block h-full">
                   <Card className="h-full bg-card/95 parchment-surface border-gold/30 hover:border-gold/70 hover:shadow-md transition-all rounded-2xl">
                     <CardContent className="p-6 flex flex-col justify-between h-full gap-4">
                       <div className="space-y-3">

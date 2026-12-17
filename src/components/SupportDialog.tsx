@@ -15,6 +15,7 @@ import { GothicArchDivider } from '@/components/SacredOrnaments';
 import { ArrowRight, Coffee, ExternalLink, Globe, Heart } from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
+import { isNativeApp, openExternalUrl } from '@/lib/native';
 
 interface SupportDialogContextValue {
   openSupportDialog: () => void;
@@ -65,7 +66,7 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
       {children}
 
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="sm:max-w-md parchment-surface border-gold/45">
+        <DialogContent className="w-[calc(100vw-1.5rem)] max-w-md max-h-[90dvh] overflow-y-auto parchment-surface border-gold/45 rounded-2xl p-5 sm:p-6">
           <DialogHeader className="space-y-2 text-left">
             <div className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/40 bg-crimson/10 text-crimson">
               <Heart className="h-4 w-4" aria-hidden="true" />
@@ -94,6 +95,12 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
                       href={channel.url}
                       target="_blank"
                       rel="noopener noreferrer"
+                      onClick={(event) => {
+                        if (isNativeApp()) {
+                          event.preventDefault();
+                          void openExternalUrl(channel.url!);
+                        }
+                      }}
                       className={cn(
                         'flex items-center justify-between gap-3 rounded-xl border border-gold/35 bg-card/85 px-4 py-3',
                         'transition-colors hover:border-primary hover:bg-secondary/60 group'

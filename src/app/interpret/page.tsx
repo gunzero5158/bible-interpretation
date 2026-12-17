@@ -1,9 +1,11 @@
 'use client';
 
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'next/navigation';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { quickInterpretVerses } from '@/lib/i18n';
+import { getApiUrl } from '@/lib/api';
+import { copyTextSafe, triggerLightHaptic } from '@/lib/native';
 import {
   GothicArchDivider,
   ManuscriptCorners,
@@ -42,21 +44,26 @@ function InterpretWorkspace() {
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [shareOpen, setShareOpen] = useState(false);
+  const resultCardRef = useRef<HTMLDivElement | null>(null);
 
   const runInterpretation = useCallback(
     async (targetVerse: string) => {
       const trimmed = targetVerse.trim();
       if (!trimmed) return;
 
+      void triggerLightHaptic();
       setSubmittedVerse(trimmed);
       setIsLoading(true);
       setError(null);
       setContent('');
       setIsRefused(false);
       setIsDemoMode(false);
+      setTimeout(() => {
+        resultCardRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 120);
 
       try {
-        const response = await fetch('/api/interpret', {
+        const response = await fetch(getApiUrl('/api/interpret'), {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ verse: trimmed, lang: language }),
@@ -131,12 +138,14 @@ function InterpretWorkspace() {
 
   const handleCopy = async () => {
     if (!content) return;
-    await navigator.clipboard.writeText(
+    const ok = await copyTextSafe(
       `${submittedVerse}\n\n${stripMarkdownToPlainText(content)}`
     );
-    setCopied(true);
-    toast.success(t('copySuccess'));
-    setTimeout(() => setCopied(false), 2000);
+    if (ok) {
+      setCopied(true);
+      toast.success(t('copySuccess'));
+      setTimeout(() => setCopied(false), 2000);
+    }
   };
 
   const samples = quickInterpretVerses[language] || quickInterpretVerses['zh-CN'];
@@ -144,26 +153,26 @@ function InterpretWorkspace() {
   return (
     <div className="flex-1">
       {/* Sanctuary Header */}
-      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-12 md:py-16 transition-colors duration-300">
-        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[380px] w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
-        <div className="container relative mx-auto px-4 text-center space-y-4">
-          <div className="inline-flex items-center justify-center h-14 w-14 rounded-full border border-sanctuary-accent/40 bg-sanctuary-accent/10 text-sanctuary-accent">
-            <BookOpen className="h-6 w-6" aria-hidden="true" />
+      <section className="relative overflow-hidden sanctuary-hero-bg text-sanctuary-foreground py-7 md:py-16 transition-colors duration-300">
+        <RoseWindowBackdrop className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 h-[320px] w-[320px] md:h-[380px] md:w-[380px] text-sanctuary-accent/40 dark:text-gold/60 opacity-75 dark:opacity-45 transition-colors duration-300" />
+        <div className="container relative mx-auto px-4 text-center space-y-2.5 md:space-y-4">
+          <div className="inline-flex items-center justify-center h-11 w-11 md:h-14 md:w-14 rounded-full border border-sanctuary-accent/40 bg-sanctuary-accent/10 text-sanctuary-accent">
+            <BookOpen className="h-5 w-5 md:h-6 md:w-6" aria-hidden="true" />
           </div>
-          <h1 className="font-display text-3xl md:text-5xl font-bold tracking-wide">
+          <h1 className="font-display text-2xl sm:text-3xl md:text-5xl font-bold tracking-wide">
             {t('scriptureInterpretation')}
           </h1>
-          <p className="text-sanctuary-muted max-w-xl mx-auto text-sm md:text-base leading-relaxed">
+          <p className="text-sanctuary-muted max-w-xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed">
             {t('scriptureInterpretationDesc')}
           </p>
         </div>
       </section>
 
       {/* Form & Reading Sanctuary */}
-      <section className="container mx-auto px-4 py-10 max-w-3xl">
-        <Card className="relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/40">
+      <section className="container mx-auto px-3 sm:px-4 py-6 md:py-10 max-w-3xl">
+        <Card className="relative overflow-hidden bg-card/95 parchment-surface manuscript-frame border-gold/40 rounded-2xl">
           <ManuscriptCorners />
-          <CardContent className="p-6 md:p-8 space-y-6">
+          <CardContent className="p-5 sm:p-6 md:p-8 space-y-5 md:space-y-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="space-y-2.5">
                 <Label htmlFor="verse" className="text-base font-semibold flex items-center gap-2">
@@ -175,7 +184,7 @@ function InterpretWorkspace() {
                   placeholder={t('inputPlaceholder')}
                   value={verse}
                   onChange={(e) => setVerse(e.target.value)}
-                  className="text-base py-6 bg-background/70 border-gold/35 focus-visible:ring-primary"
+                  className="h-12 text-[15px] md:text-base bg-background/70 border-gold/35 focus-visible:ring-primary rounded-xl"
                   disabled={isLoading}
                 />
               </div>
@@ -191,7 +200,7 @@ function InterpretWorkspace() {
                       disabled={isLoading}
                       onClick={() => handleQuickSelect(item)}
                       className={cn(
-                        'font-ui text-xs px-3 py-1.5 rounded-full border transition-colors cursor-pointer',
+                        'font-ui text-xs min-h-[38px] px-3.5 py-2 rounded-full border transition-colors cursor-pointer active:scale-95',
                         verse === item
                           ? 'bg-primary text-primary-foreground border-primary'
                           : 'bg-secondary/65 text-foreground/85 border-gold/30 hover:bg-accent'
@@ -207,7 +216,7 @@ function InterpretWorkspace() {
                 <Button
                   type="submit"
                   disabled={isLoading || !verse.trim()}
-                  className="w-full sm:w-auto gap-2 font-ui"
+                  className="w-full sm:w-auto h-12 sm:h-11 gap-2 font-ui disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:border disabled:border-border"
                   size="lg"
                 >
                   {isLoading ? (
@@ -249,8 +258,9 @@ function InterpretWorkspace() {
         {/* Interpretation or Guardrail Response Card */}
         {(content || isLoading) && (
           <Card
+            ref={resultCardRef}
             className={cn(
-              'mt-8 relative overflow-hidden bg-card/95 parchment-surface manuscript-frame',
+              'mt-6 md:mt-8 relative overflow-hidden bg-card/95 parchment-surface manuscript-frame rounded-2xl scroll-mt-16',
               isRefused ? 'border-gold/55' : 'border-gold/40'
             )}
           >

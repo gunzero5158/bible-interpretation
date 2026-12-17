@@ -29,8 +29,12 @@ const eslintConfig = defineConfig([
     // Build artifacts:
     'server.js',
     'dist/**',
-    // Script files (CommonJS):
+    'android/**',
+    'releases/**',
+    '.mobile-export-stash/**',
+    // Script files:
     'scripts/**/*.js',
+    'scripts/**/*.mjs',
   ]),
 ]);
 
