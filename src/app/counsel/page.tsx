@@ -184,8 +184,27 @@ export default function CounselPage() {
                 />
               </div>
 
+              <Button
+                type="submit"
+                disabled={isLoading || !question.trim()}
+                className="w-full sm:w-auto h-12 sm:h-11 gap-2 font-ui disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:border disabled:border-border"
+                size="lg"
+              >
+                {isLoading ? (
+                  <>
+                    <Spinner size="sm" />
+                    <span>{t('seekingCounsel')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Heart className="h-4 w-4" aria-hidden="true" />
+                    <span>{t('counselBtn')}</span>
+                  </>
+                )}
+              </Button>
+
               {/* Mixed Quick Topics (Life Counsel + Warm Sharing) */}
-              <div className="space-y-2">
+              <div className="space-y-2.5 border-t border-gold/20 pt-4">
                 <p className="font-ui text-xs text-muted-foreground">{t('quickTopicsLabel')}</p>
                 <div className="flex flex-col gap-2">
                   {samples.map((sample) => (
@@ -210,25 +229,6 @@ export default function CounselPage() {
                   ))}
                 </div>
               </div>
-
-              <Button
-                type="submit"
-                disabled={isLoading || !question.trim()}
-                className="w-full sm:w-auto h-12 sm:h-11 gap-2 font-ui disabled:opacity-100 disabled:bg-muted disabled:text-muted-foreground disabled:border disabled:border-border"
-                size="lg"
-              >
-                {isLoading ? (
-                  <>
-                    <Spinner size="sm" />
-                    <span>{t('seekingCounsel')}</span>
-                  </>
-                ) : (
-                  <>
-                    <Heart className="h-4 w-4" aria-hidden="true" />
-                    <span>{t('counselBtn')}</span>
-                  </>
-                )}
-              </Button>
             </form>
 
             <p className="font-ui text-xs text-muted-foreground border-t border-border/60 pt-4 leading-relaxed">
