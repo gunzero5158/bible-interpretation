@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { DailyVerseCard } from '@/components/DailyVerseCard';
+import { isMobileExportBuild } from '@/lib/api';
 import {
   GothicArchDivider,
   ManuscriptCorners,
@@ -11,7 +12,7 @@ import {
 } from '@/components/SacredOrnaments';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { ArrowRight, BookOpen, MessageCircle, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Download, MessageCircle, Smartphone, Sparkles } from 'lucide-react';
 
 export default function HomePage() {
   const { t } = useTranslation();
@@ -122,6 +123,31 @@ export default function HomePage() {
             </CardContent>
           </Card>
         </div>
+
+        {/* Web-only Android APK Download Banner */}
+        {!isMobileExportBuild() && (
+          <div className="mt-6 md:mt-8 rounded-2xl border border-gold/35 bg-card/85 parchment-surface px-5 py-5 sm:px-7 sm:py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="flex items-start sm:items-center gap-3.5 min-w-0">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/35 bg-primary/10 text-primary">
+                <Smartphone className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <div className="space-y-1 min-w-0">
+                <h3 className="font-display text-lg sm:text-xl font-bold text-foreground">
+                  {t('androidDownloadTitle')}
+                </h3>
+                <p className="font-ui text-xs sm:text-sm text-muted-foreground leading-relaxed">
+                  {t('androidDownloadDesc')}
+                </p>
+              </div>
+            </div>
+            <a href="/api/android/download" className="shrink-0 w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto h-10 gap-2 font-ui text-xs border-gold/45 hover:bg-primary hover:text-primary-foreground transition-colors">
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span>{t('androidDownloadBtn')}</span>
+              </Button>
+            </a>
+          </div>
+        )}
       </section>
 
       {/* Quiet Scripture Meditation Banner */}

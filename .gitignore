@@ -111,3 +111,4 @@ android/keystore/
 *.jks
 *.keystore
 releases/*.apk
+releases/latest.json

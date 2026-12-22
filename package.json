@@ -1,6 +1,6 @@
 {
   "name": "bible-interpretation",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "private": true,
   "scripts": {
     "dev": "next dev -p 5000",
@@ -11,7 +11,8 @@
     "mobile:export": "node scripts/build-mobile.mjs",
     "mobile:assets": "node scripts/generate-android-assets.mjs",
     "android:sync": "npx cap sync android",
-    "android:apk": "node scripts/build-apk.mjs"
+    "android:apk": "node scripts/build-apk.mjs",
+    "android:publish": "node scripts/publish-android-release.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",

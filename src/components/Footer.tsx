@@ -1,38 +1,77 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useTranslation } from '@/hooks/I18nProvider';
 import { useSupportDialog } from '@/components/SupportDialog';
+import { AppUpdateDialog } from '@/components/AppUpdateDialog';
 import { isMobileExportBuild } from '@/lib/api';
+import { getNativeAppInfo } from '@/lib/native';
 import { Button } from '@/components/ui/button';
 import {
   GothicArchDivider,
   IchthysMark,
   SacredCrossEmblem,
 } from '@/components/SacredOrnaments';
-import { Heart } from 'lucide-react';
+import { Download, Heart, RefreshCw } from 'lucide-react';
 
 export function Footer() {
   const { t } = useTranslation();
   const { openSupportDialog } = useSupportDialog();
+  const [updateOpen, setUpdateOpen] = useState(false);
+  const [appVersion, setAppVersion] = useState<string>('');
+  const isMobile = isMobileExportBuild();
 
-  if (isMobileExportBuild()) {
+  useEffect(() => {
+    if (!isMobile) return;
+    void getNativeAppInfo().then((info) => {
+      if (info?.versionName) {
+        setAppVersion(info.versionName);
+      }
+    });
+  }, [isMobile]);
+
+  if (isMobile) {
     return (
-      <footer className="border-t border-gold/20 bg-secondary/30 dark:bg-card/35 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] pt-5 px-4">
-        <div className="max-w-md mx-auto text-center space-y-2.5">
-          <button
-            type="button"
-            onClick={openSupportDialog}
-            className="inline-flex items-center gap-1.5 font-ui text-xs text-muted-foreground hover:text-primary transition-colors py-1.5 px-3"
-          >
-            <Heart className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
-            <span>{t('supportNavBtn')}</span>
-          </button>
-          <p className="font-ui text-[11px] text-muted-foreground tracking-wide">
-            {t('footerColophon')}
-          </p>
-        </div>
-      </footer>
+      <>
+        <footer className="border-t border-gold/20 bg-secondary/30 dark:bg-card/35 pb-[calc(6rem+env(safe-area-inset-bottom,0px))] pt-5 px-4">
+          <div className="max-w-md mx-auto text-center space-y-2.5">
+            <div className="flex items-center justify-center gap-4 flex-wrap">
+              <button
+                type="button"
+                onClick={openSupportDialog}
+                className="inline-flex items-center gap-1.5 font-ui text-xs text-muted-foreground hover:text-primary transition-colors py-1.5 px-2.5 cursor-pointer"
+              >
+                <Heart className="h-3.5 w-3.5 text-crimson" aria-hidden="true" />
+                <span>{t('supportNavBtn')}</span>
+              </button>
+
+              <span className="h-3 w-px bg-border" aria-hidden="true" />
+
+              <button
+                type="button"
+                onClick={() => setUpdateOpen(true)}
+                className="inline-flex items-center gap-1.5 font-ui text-xs text-muted-foreground hover:text-primary transition-colors py-1.5 px-2.5 cursor-pointer"
+              >
+                <RefreshCw className="h-3.5 w-3.5 text-primary/80" aria-hidden="true" />
+                <span>
+                  {t('updateCheckBtn')}
+                  {appVersion ? ` · v${appVersion}` : ''}
+                </span>
+              </button>
+            </div>
+            <p className="font-ui text-[11px] text-muted-foreground tracking-wide">
+              {t('footerColophon')}
+            </p>
+          </div>
+        </footer>
+
+        <AppUpdateDialog
+          open={updateOpen}
+          onOpenChange={setUpdateOpen}
+          onVersionLoaded={setAppVersion}
+        />
+      </>
     );
   }
 
@@ -69,6 +108,13 @@ export function Footer() {
             <Link href="/counsel" className="hover:text-primary transition-colors">
               {t('counsel')}
             </Link>
+            <a
+              href="/api/android/download"
+              className="inline-flex items-center gap-1 hover:text-primary transition-colors"
+            >
+              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>{t('androidFooterLink')}</span>
+            </a>
           </nav>
 
           <div className="rounded-xl border border-gold/30 bg-card/75 px-6 py-4 shadow-xs">

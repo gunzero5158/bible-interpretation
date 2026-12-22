@@ -47,6 +47,25 @@ export interface TranslationStrings {
   supportComingSoonTag: string;
   supportNotConfigured: string;
   supportCloseBtn: string;
+  androidDownloadTitle: string;
+  androidDownloadDesc: string;
+  androidDownloadBtn: string;
+  androidFooterLink: string;
+  updateCheckBtn: string;
+  updateDialogTitle: string;
+  updateCurrentVersion: string;
+  updateChecking: string;
+  updateUpToDate: string;
+  updateDownloadNow: string;
+  updateDownloading: string;
+  updateOpenBrowser: string;
+  updatePermissionHint: string;
+  updateOpenSettings: string;
+  updateReadyToInstall: string;
+  updateTapToInstallHint: string;
+  updateInstallNow: string;
+  updateCheckFailed: string;
+  updateDownloadFailed: string;
   dailyScripture: string;
   dailyScriptureDesc: string;
   todaysVerse: string;
@@ -227,6 +246,25 @@ export const translations: Record<Language, TranslationStrings> = {
     supportComingSoonTag: '整理中',
     supportNotConfigured: '站长正在整理该支持链接，可先通过分享或祷告来支持我们。',
     supportCloseBtn: '回到阅读',
+    androidDownloadTitle: '把「微光圣言」带在身边',
+    androidDownloadDesc: '下载 Android 客户端（APK），离线也能翻阅 754 篇经文伴读、收藏书签与夜间护眼阅读。',
+    androidDownloadBtn: '下载 Android 版',
+    androidFooterLink: '下载 Android 版',
+    updateCheckBtn: '检查更新',
+    updateDialogTitle: '检查应用更新',
+    updateCurrentVersion: '当前版本',
+    updateChecking: '正在检查新版本...',
+    updateUpToDate: '当前已是最新版本',
+    updateDownloadNow: '立即下载并更新',
+    updateDownloading: '正在下载新版本安装包...',
+    updateOpenBrowser: '用浏览器下载',
+    updatePermissionHint: '安装包已下载完成。请先在系统设置中开启「允许安装未知来源应用」，再返回点击安装即可。',
+    updateOpenSettings: '前往开启权限',
+    updateReadyToInstall: '安装包已准备就绪',
+    updateTapToInstallHint: '如果系统安装界面没有自动弹出，请点击下方按钮手动开始安装。',
+    updateInstallNow: '立即安装',
+    updateCheckFailed: '暂时无法连接到更新服务，请稍后再试。',
+    updateDownloadFailed: '下载过程中出现一点小插曲，可以重试或改用浏览器下载。',
     dailyScripture: '今日寄语',
     dailyScriptureDesc: '每天一句温暖的话，陪你走过日常',
     todaysVerse: '今日寄语',
@@ -338,6 +376,25 @@ export const translations: Record<Language, TranslationStrings> = {
     supportComingSoonTag: '整理中',
     supportNotConfigured: '站長正在整理該支持連結，可先透過分享或禱告來支持我們。',
     supportCloseBtn: '回到閱讀',
+    androidDownloadTitle: '把「微光聖言」帶在身邊',
+    androidDownloadDesc: '下載 Android 用戶端（APK），離線也能翻閱 754 篇經文伴讀、收藏書籤與夜間護眼閱讀。',
+    androidDownloadBtn: '下載 Android 版',
+    androidFooterLink: '下載 Android 版',
+    updateCheckBtn: '檢查更新',
+    updateDialogTitle: '檢查應用更新',
+    updateCurrentVersion: '目前版本',
+    updateChecking: '正在檢查新版本...',
+    updateUpToDate: '目前已是最新版本',
+    updateDownloadNow: '立即下載並更新',
+    updateDownloading: '正在下載新版本安裝包...',
+    updateOpenBrowser: '用瀏覽器下載',
+    updatePermissionHint: '安裝包已下載完成。請先在系統設定中開啟「允許安裝未知來源應用程式」，再返回點擊安裝即可。',
+    updateOpenSettings: '前往開啟權限',
+    updateReadyToInstall: '安裝包已準備就緒',
+    updateTapToInstallHint: '如果系統安裝畫面沒有自動彈出，請點擊下方按鈕手動開始安裝。',
+    updateInstallNow: '立即安裝',
+    updateCheckFailed: '暫時無法連線至更新服務，請稍後再試。',
+    updateDownloadFailed: '下載過程中出現一點問題，可以重試或改用瀏覽器下載。',
     dailyScripture: '今日寄語',
     dailyScriptureDesc: '每天一句溫暖的話，陪你走過日常',
     todaysVerse: '今日寄語',
@@ -449,6 +506,25 @@ export const translations: Record<Language, TranslationStrings> = {
     supportComingSoonTag: 'Coming soon',
     supportNotConfigured: 'This link is still being prepared—sharing the site or praying for us means so much.',
     supportCloseBtn: 'Back to Reading',
+    androidDownloadTitle: 'Carry Light of the Word With You',
+    androidDownloadDesc: 'Install the Android app (APK) to read all 754 curated passages offline, save keepsake cards, and enjoy a calm night mode.',
+    androidDownloadBtn: 'Download Android APK',
+    androidFooterLink: 'Android App (APK)',
+    updateCheckBtn: 'Check for Updates',
+    updateDialogTitle: 'Check for Updates',
+    updateCurrentVersion: 'Current version',
+    updateChecking: 'Checking for a newer version...',
+    updateUpToDate: 'You are up to date',
+    updateDownloadNow: 'Download & Update',
+    updateDownloading: 'Downloading update package...',
+    updateOpenBrowser: 'Download in Browser',
+    updatePermissionHint: 'Download complete. Please allow installing unknown apps for Light of the Word in Android settings, then return to install.',
+    updateOpenSettings: 'Open Install Settings',
+    updateReadyToInstall: 'Update is ready to install',
+    updateTapToInstallHint: 'If the Android installer did not open automatically, tap below to start installation.',
+    updateInstallNow: 'Install Now',
+    updateCheckFailed: 'Could not reach the update server right now. Please try again shortly.',
+    updateDownloadFailed: 'Download did not finish cleanly. You can retry or download in your browser.',
     dailyScripture: 'Daily Note',
     dailyScriptureDesc: 'A gentle word of hope to walk with you today',
     todaysVerse: 'Today’s Word for You',
@@ -560,6 +636,25 @@ export const translations: Record<Language, TranslationStrings> = {
     supportComingSoonTag: '準備中',
     supportNotConfigured: 'リンクを準備中です。よろしければシェアや祈りで応援していただけると嬉しいです。',
     supportCloseBtn: '読書に戻る',
+    androidDownloadTitle: '「微光聖言」をいつも手元に',
+    androidDownloadDesc: 'Android アプリ（APK）なら、754 篇の聖句解説をオフラインで読め、しおりカードの保存や夜間モードも快適です。',
+    androidDownloadBtn: 'Android 版をダウンロード',
+    androidFooterLink: 'Android 版 (APK)',
+    updateCheckBtn: 'アップデート確認',
+    updateDialogTitle: 'アップデート確認',
+    updateCurrentVersion: '現在のバージョン',
+    updateChecking: '新しいバージョンを確認しています...',
+    updateUpToDate: '最新バージョンをお使いです',
+    updateDownloadNow: 'ダウンロードして更新',
+    updateDownloading: '更新パッケージをダウンロード中...',
+    updateOpenBrowser: 'ブラウザでダウンロード',
+    updatePermissionHint: 'ダウンロードが完了しました。Android の設定で「不明なアプリのインストール」を許可してから戻ってインストールしてください。',
+    updateOpenSettings: '設定を開く',
+    updateReadyToInstall: 'インストールの準備ができました',
+    updateTapToInstallHint: 'インストーラーが自動で開かない場合は、下のボタンを押してください。',
+    updateInstallNow: '今すぐインストール',
+    updateCheckFailed: '更新サーバーに接続できませんでした。しばらくしてからお試しください。',
+    updateDownloadFailed: 'ダウンロードが中断されました。再試行するかブラウザでダウンロードしてください。',
     dailyScripture: '今日のことば',
     dailyScriptureDesc: '毎日ひとこと、心に寄り添う温かい言葉',
     todaysVerse: 'あなたへの今日の言葉',
@@ -671,6 +766,25 @@ export const translations: Record<Language, TranslationStrings> = {
     supportComingSoonTag: '준비 중',
     supportNotConfigured: '후원 링크를 정리 중이에요. 먼저 공유나 기도로 마음을 보태 주시면 감사하겠습니다.',
     supportCloseBtn: '말씀으로 돌아가기',
+    androidDownloadTitle: '「작은 빛의 말씀」을 늘 곁에',
+    androidDownloadDesc: 'Android 앱(APK)으로 754편의 말씀 노트를 오프라인에서도 읽고, 책갈피 카드 저장과 야간 모드를 편하게 이용하세요.',
+    androidDownloadBtn: 'Android 앱 다운로드',
+    androidFooterLink: 'Android 앱 (APK)',
+    updateCheckBtn: '업데이트 확인',
+    updateDialogTitle: '업데이트 확인',
+    updateCurrentVersion: '현재 버전',
+    updateChecking: '새 버전을 확인하는 중...',
+    updateUpToDate: '최신 버전을 사용 중입니다',
+    updateDownloadNow: '다운로드 및 업데이트',
+    updateDownloading: '업데이트 파일을 다운로드하는 중...',
+    updateOpenBrowser: '브라우저에서 다운로드',
+    updatePermissionHint: '다운로드가 완료되었습니다. Android 설정에서 출처를 알 수 없는 앱 설치를 허용한 뒤 돌아와 설치해 주세요.',
+    updateOpenSettings: '설치 권한 열기',
+    updateReadyToInstall: '설치할 준비가 되었습니다',
+    updateTapToInstallHint: '설치 화면이 자동으로 열리지 않으면 아래 버튼을 눌러 주세요.',
+    updateInstallNow: '지금 설치',
+    updateCheckFailed: '업데이트 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.',
+    updateDownloadFailed: '다운로드를 마치지 못했습니다. 다시 시도하거나 브라우저로 받아 주세요.',
     dailyScripture: '오늘의 안부',
     dailyScriptureDesc: '하루를 다독여 주는 따뜻한 한 구절',
     todaysVerse: '오늘 당신께 전하는 말씀',

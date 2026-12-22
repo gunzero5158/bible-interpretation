@@ -1,6 +1,26 @@
 'use client';
 
-import { Capacitor, registerPlugin } from '@capacitor/core';
+import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
+
+export interface NativeAppInfo {
+  packageName: string;
+  versionName: string;
+  versionCode: number;
+  canRequestPackageInstalls: boolean;
+}
+
+export interface ApkDownloadProgress {
+  downloadedBytes: number;
+  totalBytes: number;
+  percent: number;
+}
+
+export interface ApkDownloadResult {
+  downloaded: boolean;
+  fileName: string;
+  needsPermission: boolean;
+  sizeBytes: number;
+}
 
 interface LampMediaPlugin {
   saveImageToGallery(options: {
@@ -13,6 +33,19 @@ interface LampMediaPlugin {
     statusBarColor: string;
     navigationBarColor: string;
   }): Promise<void>;
+  getAppInfo(): Promise<NativeAppInfo>;
+  openInstallSettings(): Promise<void>;
+  downloadAndInstallApk(options: {
+    url: string;
+    fileName: string;
+  }): Promise<ApkDownloadResult>;
+  installDownloadedApk(options?: {
+    fileName?: string;
+  }): Promise<{ installed: boolean; needsPermission: boolean }>;
+  addListener(
+    eventName: 'apkDownloadProgress',
+    listenerFunc: (progress: ApkDownloadProgress) => void
+  ): Promise<PluginListenerHandle>;
 }
 
 const LampMedia = registerPlugin<LampMediaPlugin>('LampMedia');
@@ -229,4 +262,41 @@ export async function shareTextNative(options: {
   }
 
   return false;
+}
+
+export async function getNativeAppInfo(): Promise<NativeAppInfo | null> {
+  if (!isAndroidApp()) return null;
+  try {
+    return await LampMedia.getAppInfo();
+  } catch {
+    return null;
+  }
+}
+
+export async function downloadAndInstallApkNative(options: {
+  url: string;
+  fileName: string;
+}): Promise<ApkDownloadResult> {
+  return LampMedia.downloadAndInstallApk(options);
+}
+
+export async function installDownloadedApkNative(fileName?: string) {
+  return LampMedia.installDownloadedApk(fileName ? { fileName } : {});
+}
+
+export async function openInstallSettingsNative(): Promise<void> {
+  if (!isAndroidApp()) return;
+  await LampMedia.openInstallSettings();
+}
+
+export async function addApkDownloadProgressListener(
+  callback: (progress: ApkDownloadProgress) => void
+): Promise<(() => Promise<void>) | null> {
+  if (!isAndroidApp()) return null;
+  try {
+    const handle = await LampMedia.addListener('apkDownloadProgress', callback);
+    return () => handle.remove();
+  } catch {
+    return null;
+  }
 }
