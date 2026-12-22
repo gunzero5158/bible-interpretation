@@ -49,7 +49,9 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
     setOpen(true);
   }, []);
 
-  const channels = getSupportChannels();
+  const allChannels = getSupportChannels();
+  const configuredChannels = allChannels.filter((ch) => Boolean(ch.url));
+  const channels = configuredChannels.length > 0 ? configuredChannels : allChannels;
 
   const channelSubtitles: Record<SupportChannelId, string> = {
     buymeacoffee: t('supportChannelBmcDesc'),
@@ -114,7 +116,7 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
                           <div className="font-ui text-sm font-semibold text-foreground">
                             {channel.name}
                           </div>
-                          <div className="font-ui text-xs text-muted-foreground truncate">
+                          <div className="font-ui text-xs text-muted-foreground leading-relaxed">
                             {subtitle}
                           </div>
                         </div>
