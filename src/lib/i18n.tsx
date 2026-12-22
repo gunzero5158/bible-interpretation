@@ -38,6 +38,12 @@ export interface TranslationStrings {
   supportChannelBmcDesc: string;
   supportChannelKofiDesc: string;
   supportChannelPaypalDesc: string;
+  supportCryptoToggle: string;
+  supportCryptoSub: string;
+  supportCryptoCopyBtn: string;
+  supportCryptoWarning: string;
+  supportCryptoTrc20Hint: string;
+  supportCryptoErc20Hint: string;
   supportComingSoonTag: string;
   supportNotConfigured: string;
   supportCloseBtn: string;
@@ -212,6 +218,12 @@ export const translations: Record<Language, TranslationStrings> = {
     supportChannelBmcDesc: '通过海外信用卡 / Apple Pay 请我喝杯咖啡',
     supportChannelKofiDesc: '零平台抽成 · 支持信用卡 / Apple Pay / Google Pay 等',
     supportChannelPaypalDesc: '使用 PayPal 国际安全支持',
+    supportCryptoToggle: '使用 USDT 支持',
+    supportCryptoSub: 'TRC20 / ERC20 · 零抽成直达',
+    supportCryptoCopyBtn: '复制地址',
+    supportCryptoWarning: '请务必核对网络为 {network}，转入其他网络可能导致资产无法找回。',
+    supportCryptoTrc20Hint: '波场网络（通常手续费更低）',
+    supportCryptoErc20Hint: '以太坊主网',
     supportComingSoonTag: '整理中',
     supportNotConfigured: '站长正在整理该支持链接，可先通过分享或祷告来支持我们。',
     supportCloseBtn: '先回到阅读',
@@ -317,6 +329,12 @@ export const translations: Record<Language, TranslationStrings> = {
     supportChannelBmcDesc: '透過海外信用卡 / Apple Pay 請我喝杯咖啡',
     supportChannelKofiDesc: '零平台抽成 · 支援信用卡 / Apple Pay / Google Pay 等',
     supportChannelPaypalDesc: '使用 PayPal 國際安全支持',
+    supportCryptoToggle: '使用 USDT 支持',
+    supportCryptoSub: 'TRC20 / ERC20 · 零抽成直達',
+    supportCryptoCopyBtn: '複製地址',
+    supportCryptoWarning: '請務必核對網路為 {network}，轉入其他網路可能導致資產無法找回。',
+    supportCryptoTrc20Hint: '波場網路（通常手續費較低）',
+    supportCryptoErc20Hint: '乙太坊主網',
     supportComingSoonTag: '整理中',
     supportNotConfigured: '站長正在整理該支持連結，可先透過分享或禱告來支持我們。',
     supportCloseBtn: '先回到閱讀',
@@ -422,6 +440,12 @@ export const translations: Record<Language, TranslationStrings> = {
     supportChannelBmcDesc: 'Quick support via card or Apple Pay',
     supportChannelKofiDesc: 'Zero platform fee · Card, Apple Pay & Google Pay',
     supportChannelPaypalDesc: 'Secure global support via PayPal',
+    supportCryptoToggle: 'Support with USDT',
+    supportCryptoSub: 'TRC20 / ERC20 · Direct, zero fee',
+    supportCryptoCopyBtn: 'Copy Address',
+    supportCryptoWarning: 'Please send USDT via {network} only. Other networks may cause permanent loss.',
+    supportCryptoTrc20Hint: 'TRON network (usually lower fee)',
+    supportCryptoErc20Hint: 'Ethereum mainnet',
     supportComingSoonTag: 'Coming soon',
     supportNotConfigured: 'This link is still being prepared—sharing the site or praying for us means so much.',
     supportCloseBtn: 'Back to Reading',
@@ -527,6 +551,12 @@ export const translations: Record<Language, TranslationStrings> = {
     supportChannelBmcDesc: 'クレジットカード・Apple Pay でコーヒー1杯分の応援',
     supportChannelKofiDesc: '手数料ゼロ · カード / Apple Pay / Google Pay 対応',
     supportChannelPaypalDesc: 'PayPal で安心の国際サポート',
+    supportCryptoToggle: 'USDT で応援する',
+    supportCryptoSub: 'TRC20 / ERC20 · 手数料ゼロで直接支援',
+    supportCryptoCopyBtn: 'アドレスをコピー',
+    supportCryptoWarning: '必ず {network} ネットワークで送金してください。別ネットワークからの送金は復元できない場合があります。',
+    supportCryptoTrc20Hint: 'TRON ネットワーク（手数料が安価）',
+    supportCryptoErc20Hint: 'Ethereum メインネット',
     supportComingSoonTag: '準備中',
     supportNotConfigured: 'リンクを準備中です。よろしければシェアや祈りで応援していただけると嬉しいです。',
     supportCloseBtn: '読書に戻る',
@@ -632,6 +662,12 @@ export const translations: Record<Language, TranslationStrings> = {
     supportChannelBmcDesc: '해외 카드 / Apple Pay로 따뜻한 커피 한 잔 응원',
     supportChannelKofiDesc: '플랫폼 수수료 없음 · 카드 / Apple Pay / Google Pay 지원',
     supportChannelPaypalDesc: 'PayPal로 안전하게 응원하기',
+    supportCryptoToggle: 'USDT로 응원하기',
+    supportCryptoSub: 'TRC20 / ERC20 · 수수료 없이 직접 전달',
+    supportCryptoCopyBtn: '주소 복사',
+    supportCryptoWarning: '반드시 {network} 네트워크로만 전송해 주세요. 다른 네트워크 전송 시 복구가 어렵습니다.',
+    supportCryptoTrc20Hint: 'TRON 네트워크 (수수료가 낮음)',
+    supportCryptoErc20Hint: 'Ethereum 메인넷',
     supportComingSoonTag: '준비 중',
     supportNotConfigured: '후원 링크를 정리 중이에요. 먼저 공유나 기도로 마음을 보태 주시면 감사하겠습니다.',
     supportCloseBtn: '말씀으로 돌아가기',

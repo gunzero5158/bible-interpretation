@@ -1,8 +1,21 @@
 'use client';
 
-import { createContext, useCallback, useContext, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from 'react';
 import { useTranslation } from '@/hooks/I18nProvider';
-import { getSupportChannels, type SupportChannelId } from '@/lib/support';
+import {
+  getCryptoSupportChannels,
+  getSupportChannels,
+  type CryptoNetworkId,
+  type CryptoSupportChannel,
+  type SupportChannelId,
+} from '@/lib/support';
 import {
   Dialog,
   DialogContent,
@@ -12,10 +25,26 @@ import {
 } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { GothicArchDivider } from '@/components/SacredOrnaments';
-import { ArrowRight, Coffee, ExternalLink, Globe, Heart } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowRight,
+  Check,
+  ChevronDown,
+  Coffee,
+  Copy,
+  ExternalLink,
+  Globe,
+  Heart,
+  QrCode,
+} from 'lucide-react';
 import { toast } from 'sonner';
 import { cn } from '@/lib/utils';
-import { isNativeApp, openExternalUrl } from '@/lib/native';
+import {
+  copyTextSafe,
+  isNativeApp,
+  openExternalUrl,
+  triggerLightHaptic,
+} from '@/lib/native';
 
 interface SupportDialogContextValue {
   openSupportDialog: () => void;
@@ -41,6 +70,192 @@ function ChannelIcon({ id }: { id: SupportChannelId }) {
   return <Globe className="h-4 w-4 shrink-0" aria-hidden="true" />;
 }
 
+function UsdtSupportSection({
+  channels,
+}: {
+  channels: CryptoSupportChannel[];
+}) {
+  const { t } = useTranslation();
+  const [expanded, setExpanded] = useState(false);
+  const [activeId, setActiveId] = useState<CryptoNetworkId>(channels[0].id);
+  const [qrMap, setQrMap] = useState<Partial<Record<CryptoNetworkId, string>>>({});
+  const [copiedId, setCopiedId] = useState<CryptoNetworkId | null>(null);
+
+  const activeChannel =
+    channels.find((ch) => ch.id === activeId) || channels[0];
+
+  // Generate QR code locally on the client (works offline in Android APK without external API calls)
+  useEffect(() => {
+    if (!expanded || qrMap[activeChannel.id]) return;
+    let cancelled = false;
+
+    import('qrcode')
+      .then((QRCode) =>
+        QRCode.toDataURL(activeChannel.address, {
+          width: 240,
+          margin: 2,
+          errorCorrectionLevel: 'M',
+          color: {
+            dark: '#181410',
+            light: '#FFFFFF',
+          },
+        })
+      )
+      .then((url) => {
+        if (!cancelled) {
+          setQrMap((prev) => ({ ...prev, [activeChannel.id]: url }));
+        }
+      })
+      .catch(() => {
+        // Silently keep copyable address usable if QR generation fails
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [expanded, activeChannel.address, activeChannel.id, qrMap]);
+
+  const handleCopyAddress = async () => {
+    const ok = await copyTextSafe(activeChannel.address);
+    if (ok) {
+      void triggerLightHaptic();
+      setCopiedId(activeChannel.id);
+      toast.success(t('copySuccess'));
+      setTimeout(() => {
+        setCopiedId((prev) => (prev === activeChannel.id ? null : prev));
+      }, 2000);
+    }
+  };
+
+  const hintText =
+    activeChannel.id === 'trc20'
+      ? t('supportCryptoTrc20Hint')
+      : t('supportCryptoErc20Hint');
+  const warningText = t('supportCryptoWarning').replace(
+    '{network}',
+    activeChannel.networkName
+  );
+  const qrDataUrl = qrMap[activeChannel.id];
+
+  return (
+    <div className="rounded-xl border border-gold/30 bg-card/70 overflow-hidden transition-colors">
+      <button
+        type="button"
+        onClick={() => {
+          void triggerLightHaptic();
+          setExpanded((prev) => !prev);
+        }}
+        aria-expanded={expanded}
+        className="w-full flex items-center justify-between gap-3 px-4 py-3 text-left hover:bg-secondary/50 transition-colors cursor-pointer"
+      >
+        <div className="flex items-center gap-3 min-w-0">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+            <QrCode className="h-4 w-4" aria-hidden="true" />
+          </span>
+          <div className="min-w-0">
+            <div className="font-ui text-sm font-semibold text-foreground">
+              {t('supportCryptoToggle')}
+            </div>
+            <div className="font-ui text-xs text-muted-foreground leading-relaxed">
+              {t('supportCryptoSub')}
+            </div>
+          </div>
+        </div>
+        <ChevronDown
+          className={cn(
+            'h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200',
+            expanded && 'rotate-180 text-primary'
+          )}
+          aria-hidden="true"
+        />
+      </button>
+
+      {expanded && (
+        <div className="px-4 pb-4 pt-3 border-t border-gold/20 space-y-3.5 bg-background/50">
+          {/* Network selector tabs */}
+          {channels.length > 1 && (
+            <div className="grid grid-cols-2 gap-1.5 p-1 rounded-lg bg-secondary/70 border border-gold/20">
+              {channels.map((ch) => {
+                const isActive = ch.id === activeChannel.id;
+                return (
+                  <button
+                    key={ch.id}
+                    type="button"
+                    onClick={() => {
+                      void triggerLightHaptic();
+                      setActiveId(ch.id);
+                    }}
+                    className={cn(
+                      'font-ui text-xs font-medium py-2 rounded-md transition-all cursor-pointer',
+                      isActive
+                        ? 'bg-primary text-primary-foreground shadow-xs'
+                        : 'text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    USDT · {ch.label}
+                  </button>
+                );
+              })}
+            </div>
+          )}
+
+          <p className="text-center font-ui text-xs text-muted-foreground">
+            {activeChannel.networkName} · {hintText}
+          </p>
+
+          {/* Local offline QR code on pure white surface for reliable scanning in dark mode */}
+          {qrDataUrl && (
+            <div className="flex justify-center">
+              <div className="rounded-xl bg-white p-2.5 border border-gold/30 shadow-xs">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={qrDataUrl}
+                  alt={`USDT ${activeChannel.label} QR Code`}
+                  className="h-36 w-36 sm:h-40 sm:w-40 block"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* Wallet address + one-tap copy */}
+          <div className="space-y-2">
+            <div className="rounded-lg border border-gold/30 bg-card px-3 py-2.5 font-mono text-[11px] sm:text-xs text-foreground break-all select-all text-center leading-relaxed">
+              {activeChannel.address}
+            </div>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={handleCopyAddress}
+              className="w-full h-10 gap-1.5 font-ui text-xs border-gold/40 hover:bg-primary hover:text-primary-foreground transition-colors"
+            >
+              {copiedId === activeChannel.id ? (
+                <>
+                  <Check className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+                  <span>{t('copySuccess')}</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{t('supportCryptoCopyBtn')}</span>
+                </>
+              )}
+            </Button>
+          </div>
+
+          <div className="flex items-start gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-[11px] font-ui text-foreground/85 leading-relaxed">
+            <AlertTriangle
+              className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"
+              aria-hidden="true"
+            />
+            <span>{warningText}</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function SupportDialogProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -51,7 +266,10 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
 
   const allChannels = getSupportChannels();
   const configuredChannels = allChannels.filter((ch) => Boolean(ch.url));
-  const channels = configuredChannels.length > 0 ? configuredChannels : allChannels;
+  const cryptoChannels = getCryptoSupportChannels();
+  const hasAnyConfigured =
+    configuredChannels.length > 0 || cryptoChannels.length > 0;
+  const channels = hasAnyConfigured ? configuredChannels : allChannels;
 
   const channelSubtitles: Record<SupportChannelId, string> = {
     buymeacoffee: t('supportChannelBmcDesc'),
@@ -81,7 +299,7 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
             </DialogDescription>
           </DialogHeader>
 
-          <div className="space-y-5 pt-1">
+          <div className="space-y-4 pt-1">
             <blockquote className="rounded-xl border border-gold/30 bg-secondary/50 px-4 py-3 text-xs md:text-sm italic leading-relaxed text-foreground/85">
               {t('supportDialogVerse')}
             </blockquote>
@@ -147,7 +365,7 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
                         <div className="font-ui text-sm font-semibold text-foreground">
                           {channel.name}
                         </div>
-                        <div className="font-ui text-xs text-muted-foreground truncate">
+                        <div className="font-ui text-xs text-muted-foreground leading-relaxed">
                           {subtitle}
                         </div>
                       </div>
@@ -158,6 +376,10 @@ export function SupportDialogProvider({ children }: { children: ReactNode }) {
                   </button>
                 );
               })}
+
+              {cryptoChannels.length > 0 && (
+                <UsdtSupportSection channels={cryptoChannels} />
+              )}
             </div>
 
             <GothicArchDivider className="max-w-44 mx-auto" />
